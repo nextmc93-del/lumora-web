@@ -54,7 +54,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     <div id="frame"><div id="bar"><i></i><div id="pct">0%</div></div></div>
     <div id="tip"></div>
   </div>
-  <div id="ver">v50</div>
+  <div id="ver">v51</div>
 </div>
 <script>
 {
@@ -66,18 +66,34 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     // v42: durante il video d'introduzione Unity non può riaccendere il suo audio (lo fa da sé ai tocchi e a intervalli)
     // v43: prove automatiche mute (mute=1 nell'indirizzo): l'audio di Unity non parte mai
     const testMute = /[?&]mute=1/.test(location.search); window.lumoraTestMute = testMute;
-    const Wrapped = function (...a) { const c = new AC(...a); const res = c.resume.bind(c); c.resume = () => (window.lumoraIntroLive || testMute) ? Promise.resolve() : res(); if (testMute) { try { c.suspend(); } catch (e) { } } audioCtxs.push(c); return c; };
+    // v51: in background (app nascosta) nessun resume passa: Unity lo chiede da sé a ogni suono nuovo (JS_Sound_ResumeIfNeeded,
+    // per esempio il suono della pausa subito dopo) e così la musica ripartiva con l'app chiusa
+    const Wrapped = function (...a) { const c = new AC(...a); const res = c.resume.bind(c); c.resume = () => (window.lumoraIntroLive || testMute || window.lumoraHostHidden) ? Promise.resolve() : res(); if (testMute) { try { c.suspend(); } catch (e) { } } audioCtxs.push(c); return c; };
     Wrapped.prototype = AC.prototype; window[n] = Wrapped;
   });
+  // v51: Unity suona la musica (clip compresse) con elementi <audio> creati con new Audio(), fuori dalla pagina: si tengono
+  // da parte per zittirli in background (querySelectorAll('audio') non li trova)
+  const audioEls = [];
+  const muteEl = (el, on) => { try { if (on) { if (!el.__lmMuted) { el.__lmPrev = el.muted; el.muted = true; el.__lmMuted = true; } } else if (el.__lmMuted) { el.muted = !!el.__lmPrev; el.__lmMuted = false; } } catch (e) { } };
+  const eachAudioEl = f => { for (let i = audioEls.length - 1; i >= 0; i--) { const el = audioEls[i].deref ? audioEls[i].deref() : audioEls[i]; if (el) f(el); else audioEls.splice(i, 1); } };
+  if (window.Audio) {
+    const OA = window.Audio;
+    const WA = function (...a) { const el = new OA(...a); audioEls.push(window.WeakRef ? new WeakRef(el) : el); if (window.lumoraHostHidden) muteEl(el, true); return el; };
+    WA.prototype = OA.prototype; window.Audio = WA;
+  }
+  window.lumoraMuteAll = () => eachAudioEl(el => muteEl(el, true));
+  window.lumoraHostHidden = false;
   let unity = null, hostHidden = false, introLive = false;
   const touchDevice = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
   window.lumoraHostPause = (hide) => {
     hide = !!hide;
+    if (hide) { window.lumoraHostHidden = true; audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } }); eachAudioEl(el => muteEl(el, true)); }   // v51: anche se era già nascosta
     if (hide === hostHidden) return;
     hostHidden = hide;
+    if (!hide) window.lumoraHostHidden = false;
     try { if (unity) unity.SendMessage('LumoraHost', 'OnHostPause', hide ? '1' : '0'); } catch (e) { }
     // durante l'intro il gioco resta muto: l'audio di Unity riparte solo alla fine del video
-    audioCtxs.forEach(c => { try { if (hide) c.suspend(); else if (!introLive) c.resume(); } catch (e) { } });
+    if (!hide) { eachAudioEl(el => muteEl(el, false)); if (!introLive) audioCtxs.forEach(c => { try { c.resume(); } catch (e) { } }); }
   };
   document.addEventListener('visibilitychange', () => lumoraHostPause(document.hidden));
   addEventListener('pagehide', () => lumoraHostPause(true));
