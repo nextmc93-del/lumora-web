@@ -43,6 +43,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 .spark.g{background:#ffe9a0;box-shadow:0 0 6px 2px rgba(255,210,90,.7)}
 @keyframes tw{0%,100%{opacity:0;transform:rotate(45deg) scale(.4)}45%{opacity:1;transform:rotate(45deg) scale(1)}60%{opacity:.8}}
 @media (prefers-reduced-motion:reduce){#title,.spark,#bar.busy::after{animation:none}}
+/* v42: video d'introduzione sopra la schermata di caricamento (il gioco intanto si carica sotto) */
+#intro{position:fixed;inset:0;z-index:5;background:#000;display:none;transition:opacity .5s ease}
+#intro.on{display:block}#intro.out{opacity:0;pointer-events:none}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;image-rendering:pixelated}
+.ihint{position:absolute;font:bold clamp(13px,2.6vh,20px) Georgia,serif;color:#fff3c8;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.9);
+  background:rgba(10,8,28,.55);border:2px solid rgba(255,214,120,.55);border-radius:4px;padding:.5em .9em;opacity:0;transition:opacity .4s;pointer-events:none}
+.ihint.on{opacity:1}
+#iskip{right:max(2.4vw,env(safe-area-inset-right));bottom:max(3vh,env(safe-area-inset-bottom))}
+#isound{left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(15px,3.2vh,24px);pointer-events:auto;cursor:pointer}
 </style>
 </head>
 <body>
@@ -54,8 +63,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     <div id="frame"><div id="bar"><i></i><div id="pct">0%</div></div></div>
     <div id="tip"></div>
   </div>
-  <div id="ver">v41</div>
+  <div id="ver">v42</div>
 </div>
+<div id="intro"><video playsinline webkit-playsinline preload="auto"></video><div id="iskip" class="ihint">Tocca per saltare ›</div><div id="isound" class="ihint">🔊 Tocca per attivare l'audio</div></div>
 <script>
 {
   // --- pausa in background (tasto Home, cambio app, schermo bloccato, chiamata, altra scheda): l'audio di Unity si sospende
@@ -63,17 +73,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   const audioCtxs = window.lumoraAudioCtxs = [];
   ['AudioContext', 'webkitAudioContext'].forEach(n => {
     const AC = window[n]; if (!AC) return;
-    const Wrapped = function (...a) { const c = new AC(...a); audioCtxs.push(c); return c; };
+    // v42: durante il video d'introduzione Unity non può riaccendere il suo audio (lo fa da sé ai tocchi e a intervalli)
+    const Wrapped = function (...a) { const c = new AC(...a); const res = c.resume.bind(c); c.resume = () => window.lumoraIntroLive ? Promise.resolve() : res(); audioCtxs.push(c); return c; };
     Wrapped.prototype = AC.prototype; window[n] = Wrapped;
   });
-  let unity = null, hostHidden = false;
+  let unity = null, hostHidden = false, introLive = false;
   const touchDevice = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+  const ivid = document.querySelector('#intro video');
   window.lumoraHostPause = (hide) => {
     hide = !!hide;
     if (hide === hostHidden) return;
     hostHidden = hide;
     try { if (unity) unity.SendMessage('LumoraHost', 'OnHostPause', hide ? '1' : '0'); } catch (e) { }
-    audioCtxs.forEach(c => { try { if (hide) c.suspend(); else c.resume(); } catch (e) { } });
+    // durante l'intro il gioco resta muto: l'audio di Unity riparte solo alla fine del video
+    audioCtxs.forEach(c => { try { if (hide) c.suspend(); else if (!introLive) c.resume(); } catch (e) { } });
+    if (introLive) { try { if (hide) ivid.pause(); else ivid.play().catch(() => { }); } catch (e) { } }
   };
   document.addEventListener('visibilitychange', () => lumoraHostPause(document.hidden));
   addEventListener('pagehide', () => lumoraHostPause(true));
@@ -104,7 +118,72 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   const nextTip = () => { tipEl.style.opacity = 0; setTimeout(() => { tipEl.textContent = tips[tipI++ % tips.length]; tipEl.style.opacity = 1; }, 400); };
   nextTip(); const tipT = setInterval(nextTip, 5500);
   // avanzamento credibile: segue quello reale (download) e, quando manca (compilazione del wasm, avvio), avanza piano da solo
-  let real = 0, shown = 0, done = false;
+  let real = 0, shown = 0, done = false, readyAt = 0;
+  // --- v42: video d'introduzione (20 s). Parte subito, sopra la schermata di caricamento: il gioco intanto si carica.
+  //     Si legge tutto in memoria (blob) e poi si riproduce: niente problemi di tipo MIME o di richieste parziali
+  //     nell'app Android. Audio: si prova con il suono; se il browser lo vieta, muto con "Tocca per attivare l'audio".
+  //     Preferenza "Intro all'avvio" (Opzioni del gioco) in localStorage.lumora_intro ('0' = no).
+  {
+    const intro = document.querySelector('#intro'), iskip = document.querySelector('#iskip'), isound = document.querySelector('#isound');
+    let url = null, needSound = false, quietT = null;
+    const quiet = () => audioCtxs.forEach(c => { try { if (c.state === 'running') c.suspend(); } catch (e) { } });
+    const endIntro = () => {
+      if (!introLive) return;
+      introLive = window.lumoraIntroLive = false; clearInterval(quietT);
+      removeEventListener('keydown', onKey, true);
+      intro.classList.add('out');
+      try { ivid.pause(); } catch (e) { }
+      if (!hostHidden) audioCtxs.forEach(c => { try { c.resume(); } catch (e) { } });
+      setTimeout(() => { intro.classList.remove('on'); ivid.removeAttribute('src'); try { ivid.load(); } catch (e) { } if (url) URL.revokeObjectURL(url); }, 550);
+    };
+    const onKey = e => { if (!introLive) return; e.preventDefault(); e.stopPropagation(); if (ivid.currentTime > 0.25 || needSound) endIntro(); };
+    const hints = () => {
+      if (!introLive) return;
+      iskip.textContent = needSound ? 'Salta ›' : 'Tocca per saltare ›';
+      if (ivid.currentTime >= 1) iskip.classList.add('on');
+    };
+    const start = blob => {
+      url = URL.createObjectURL(blob);
+      ivid.src = url; introLive = window.lumoraIntroLive = true; intro.classList.add('on');
+      quiet(); quietT = setInterval(quiet, 120);   // Unity riattiva il suo audio al primo tocco: qui resta muto
+      addEventListener('keydown', onKey, true);
+      ivid.addEventListener('ended', endIntro);
+      ivid.addEventListener('error', endIntro);
+      ivid.addEventListener('timeupdate', hints);
+      const p = ivid.play();
+      if (p && p.catch) p.catch(() => {
+        needSound = true; ivid.muted = true; isound.classList.add('on');
+        ivid.play().catch(endIntro);
+      });
+    };
+    intro.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation();
+      if (!introLive) return;
+      setTimeout(quiet, 0); setTimeout(quiet, 40);
+      if (needSound && e.target !== iskip) {
+        needSound = false; ivid.muted = false; isound.classList.remove('on'); hints();
+        ivid.play().catch(() => { });
+        return;
+      }
+      if (ivid.currentTime > 0.25 || e.target === iskip) endIntro();
+    });
+    let want = true;
+    try { want = localStorage.getItem('lumora_intro') !== '0'; } catch (e) { }
+    if (/[?&](shot|menuart)=/.test(location.search)) want = false;   // prove automatiche e foto del menu: niente intro
+    if (want && window.fetch && window.URL && URL.createObjectURL) {
+      const ac = window.AbortController ? new AbortController() : null;
+      const giveUp = setTimeout(() => { if (ac) ac.abort(); }, 12000);
+      fetch('intro.mp4', ac ? { signal: ac.signal } : {})
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+        .then(buf => {
+          clearTimeout(giveUp);
+          if (buf.byteLength < 100000) return;
+          if (done && performance.now() - readyAt > 1500) return;   // arrivato troppo tardi: il menu è già lì da un po'
+          start(new Blob([buf], { type: 'video/mp4' }));
+        })
+        .catch(() => { });   // niente video (versione vecchia, rete): si va avanti come sempre
+    }
+  }
   const show = () => { fill.style.width = (shown * 100).toFixed(1) + '%'; pct.textContent = Math.floor(shown * 100) + '%'; };
   const creep = setInterval(() => {
     if (done) return;
@@ -131,7 +210,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
       .then(inst => {
         unity = inst; window.unityInstance = inst;
         if (document.hidden) { hostHidden = false; lumoraHostPause(true); }
-        done = true; shown = 1; show(); msg.textContent = 'Pronto!'; bar.classList.remove('busy');
+        done = true; readyAt = performance.now(); shown = 1; show(); msg.textContent = 'Pronto!'; bar.classList.remove('busy');
+        if (introLive) audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } });
         try { if (window.LumoraApp && LumoraApp.ready) LumoraApp.ready(); } catch (e) { }   // app Android: avvio riuscito
         // il menu del gioco è già disegnato sotto: dissolvenza, senza schermi neri o grigi in mezzo
         setTimeout(() => { load.classList.add('out'); clearInterval(tipT); clearInterval(creep); setTimeout(() => { load.style.display = 'none'; }, 900); }, 450);
