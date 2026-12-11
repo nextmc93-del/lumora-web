@@ -54,7 +54,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     <div id="frame"><div id="bar"><i></i><div id="pct">0%</div></div></div>
     <div id="tip"></div>
   </div>
-  <div id="ver">v51</div>
+  <div id="ver">v52</div>
 </div>
 <script>
 {
@@ -70,6 +70,43 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     // per esempio il suono della pausa subito dopo) e così la musica ripartiva con l'app chiusa
     const Wrapped = function (...a) { const c = new AC(...a); const res = c.resume.bind(c); c.resume = () => (window.lumoraIntroLive || testMute || window.lumoraHostHidden) ? Promise.resolve() : res(); if (testMute) { try { c.suspend(); } catch (e) { } } audioCtxs.push(c); return c; };
     Wrapped.prototype = AC.prototype; window[n] = Wrapped;
+  });
+  // v52: loop della musica senza click. Il decoder AAC del browser aggiunge ~10 ms di silenzio all'inizio di ogni brano:
+  // nel giro diventerebbe un buco e uno scatto. I brani (> 15 s) hanno 4096 campioni di pre-roll (la fine del loop) e di
+  // post-roll (il suo inizio), quindi il contenuto è periodico: qui si trova il periodo esatto confrontando una finestra
+  // vicino all'inizio con la zona attesa della fine, e il buffer viene ritagliato a un periodo intero che Unity ripete da sé.
+  const fixedBufs = new WeakMap();
+  const loopFix = (ctx, b) => {
+    try {
+      if (!b || b.duration < 15) return b;
+      if (fixedBufs.has(b)) return fixedBufs.get(b);
+      const n = b.length, rate = b.sampleRate, M = Math.round(4096 * rate / 44100), W = 1024, a = M;
+      const x = b.getChannelData(0), guess = n - 2 * M;
+      let best = -1, bestE = Infinity, en = 0;
+      for (let i = 0; i < W; i++) en += x[a + i] * x[a + i];
+      for (let P = guess - 1800; P <= guess + 600; P++) {
+        if (a + P + W > n) break;
+        let e = 0;
+        for (let i = 0; i < W && e < bestE; i++) { const d = x[a + i] - x[a + P + i]; e += d * d; }
+        if (e < bestE) { bestE = e; best = P; }
+      }
+      if (best < 0 || en < 1e-6 || bestE > en * 0.02) return b;   // non periodico: si lascia com'è
+      const out = ctx.createBuffer(b.numberOfChannels, best, rate);
+      for (let c = 0; c < b.numberOfChannels; c++) out.getChannelData(c).set(b.getChannelData(c).subarray(a, a + best));
+      window.lumoraLoopFixed = (window.lumoraLoopFixed || 0) + 1;
+      fixedBufs.set(b, out);
+      return out;
+    } catch (e) { return b; }
+  };
+  ['AudioContext', 'webkitAudioContext', 'BaseAudioContext'].forEach(n => {
+    const P = window[n] && window[n].prototype; if (!P || !P.decodeAudioData || P.decodeAudioData.__lm) return;
+    const orig = P.decodeAudioData;
+    const fixed = function (data, ok, ko) {
+      const ctx = this;
+      const pr = orig.call(ctx, data, ok ? (buf => ok(loopFix(ctx, buf))) : undefined, ko);
+      return pr && pr.then ? pr.then(buf => loopFix(ctx, buf)) : pr;
+    };
+    fixed.__lm = true; P.decodeAudioData = fixed;
   });
   // v51: Unity suona la musica (clip compresse) con elementi <audio> creati con new Audio(), fuori dalla pagina: si tengono
   // da parte per zittirli in background (querySelectorAll('audio') non li trova)
