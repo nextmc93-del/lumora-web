@@ -1,1 +1,42 @@
-{"version":57,"files":["Build/_WebGLBuild.data.unityweb","Build/_WebGLBuild.framework.js.unityweb","Build/_WebGLBuild.loader.js","Build/_WebGLBuild.wasm.unityweb"],"shellFiles":["index.html","favicon.ico","icon.png","load_bg.png","load_logo.png","load_ribbon.png"]}
+{
+    "version":  58,
+    "files":  [
+                  "Build/_WebGLBuild.data.unityweb",
+                  "Build/_WebGLBuild.framework.js.unityweb",
+                  "Build/_WebGLBuild.loader.js",
+                  "Build/_WebGLBuild.wasm.unityweb"
+              ],
+    "shellFiles":  [
+                       "index.html",
+                       "favicon.ico",
+                       "icon.png",
+                       "load_bg.png",
+                       "load_logo.png",
+                       "load_ribbon.png",
+                       "version.json"
+                   ],
+    "sizes":  {
+                  "Build/_WebGLBuild.data.unityweb":  48036141,
+                  "Build/_WebGLBuild.framework.js.unityweb":  80672,
+                  "Build/_WebGLBuild.loader.js":  110343,
+                  "Build/_WebGLBuild.wasm.unityweb":  10446942,
+                  "index.html":  19273,
+                  "favicon.ico":  4475,
+                  "icon.png":  5162,
+                  "load_bg.png":  295586,
+                  "load_logo.png":  5482,
+                  "load_ribbon.png":  1016
+              },
+    "sha256":  {
+                   "Build/_WebGLBuild.data.unityweb":  "afdb7a1982d7aacdbb21148a38037dddd83e335c219a85608ac2de7794c3c276",
+                   "Build/_WebGLBuild.framework.js.unityweb":  "8e9d7ef2bca9f495cb3d9154e56d06abed931508a7f86b00ebb13d10af41919c",
+                   "Build/_WebGLBuild.loader.js":  "87e40ef8b9ec1fd9d0158609687060636ea6f0e4175e2f2e9dabb1d3b1c08db6",
+                   "Build/_WebGLBuild.wasm.unityweb":  "535705d860b71dc287d2e3f164dbf61795da85525bbb79d3a5004629d255e607",
+                   "index.html":  "e9cd46813814d2e13dc815065015fcecf135e7122cb27e7809fe7888ff2855ff",
+                   "favicon.ico":  "1a268ca7b116d7fc7e9eaf20a11fb4749cdc509b2b252ee20c3ec43e598b2211",
+                   "icon.png":  "58ad9c28577f69dfa4dad5f70aa686d42b83935e8d5818415e480928d5c366af",
+                   "load_bg.png":  "dab3d8a42d5f3cbce1d28c8a2fa7d99cbde5a9a8aad8171dda2fbc1ea20b74b4",
+                   "load_logo.png":  "a11552342df521fa0e8b31f867ac82ac1357c9503aca26e14fc772917fd09a10",
+                   "load_ribbon.png":  "fe28e49b85167f96ed34059889a70e47edb0774ffbaeb94040db42ea9b1f8cc2"
+               }
+}

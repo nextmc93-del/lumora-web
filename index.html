@@ -43,6 +43,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 .spark.g{background:#ffe9a0;box-shadow:0 0 6px 2px rgba(255,210,90,.7)}
 @keyframes tw{0%,100%{opacity:0;transform:rotate(45deg) scale(.4)}45%{opacity:1;transform:rotate(45deg) scale(1)}60%{opacity:.8}}
 @media (prefers-reduced-motion:reduce){#title,.spark,#bar.busy::after{animation:none}}
+/* v58: schermata dopo "Esci" nel browser (la scheda non si chiude da sola) */
+#closed{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;
+  background:#0a1030 url(load_bg.png) center bottom/cover no-repeat;image-rendering:pixelated;color:#fff3c8;font:bold clamp(15px,3vh,24px) Georgia,serif;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.8);text-align:center;padding:4vw}
+#closed.on{display:flex}
+#closed small{font-weight:normal;font-size:.7em;color:#f3e2b0}
+#closed button{font:bold clamp(14px,2.6vh,20px) Georgia,serif;color:#fff3c8;text-shadow:0 2px 0 #000;padding:.7em 2.2em;cursor:pointer;
+  background:linear-gradient(#8a5a2e,#5b3a1d);border:0;border-radius:3px;box-shadow:0 0 0 2px #2a170a,inset 0 2px 0 #b47a42,inset 0 -2px 0 #3c240f,0 4px 0 rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -54,8 +61,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     <div id="frame"><div id="bar"><i></i><div id="pct">0%</div></div></div>
     <div id="tip"></div>
   </div>
-  <div id="ver">v57</div>
+  <div id="ver">v58</div>
 </div>
+<div id="closed"><div>Lumora è chiuso</div><small>Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
 <script>
 {
   // --- pausa in background (tasto Home, cambio app, schermo bloccato, chiamata, altra scheda): l'audio di Unity si sospende
@@ -68,7 +76,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     const testMute = /[?&]mute=1/.test(location.search); window.lumoraTestMute = testMute;
     // v51: in background (app nascosta) nessun resume passa: Unity lo chiede da sé a ogni suono nuovo (JS_Sound_ResumeIfNeeded,
     // per esempio il suono della pausa subito dopo) e così la musica ripartiva con l'app chiusa
-    const Wrapped = function (...a) { const c = new AC(...a); const res = c.resume.bind(c); c.resume = () => (window.lumoraIntroLive || testMute || window.lumoraHostHidden) ? Promise.resolve() : res(); if (testMute) { try { c.suspend(); } catch (e) { } } audioCtxs.push(c); return c; };
+    const Wrapped = function (...a) { const c = new AC(...a); const res = c.resume.bind(c); c.resume = () => (window.lumoraIntroLive || testMute || window.lumoraHostHidden || window.lumoraQuitState) ? Promise.resolve() : res(); if (testMute) { try { c.suspend(); } catch (e) { } } audioCtxs.push(c); return c; };
     Wrapped.prototype = AC.prototype; window[n] = Wrapped;
   });
   // v52: loop della musica senza click. Il decoder AAC del browser aggiunge ~10 ms di silenzio all'inizio di ogni brano:
@@ -124,6 +132,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   const touchDevice = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
   window.lumoraHostPause = (hide) => {
     hide = !!hide;
+    if (window.lumoraQuitState) hide = true;   // v58: dopo "Esci" niente riaccende l'audio (focus, pageshow, ritorno in primo piano)
     if (hide) { window.lumoraHostHidden = true; audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } }); eachAudioEl(el => muteEl(el, true)); }   // v51: anche se era già nascosta
     if (hide === hostHidden) return;
     hostHidden = hide;
@@ -166,6 +175,33 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   const whenIntroSettled = f => f();
   window.lumoraReplayIntro = () => { };
   window.lumoraQuitting = () => { };
+  // v58: "Esci". 1) audio spento subito e per sempre: resume bloccato, AudioContext sospesi, elementi <audio> (anche quelli
+  // fuori dalla pagina creati da Unity) zittiti e fermati; 2) 0,8 s per finire il salvataggio su IndexedDB; 3) AudioContext
+  // chiusi; 4) app Android: chiusura vera (l'app distrugge la WebView e termina); browser: Unity si ferma e resta la
+  // schermata "Lumora è chiuso" con "Riapri".
+  window.lumoraQuitState = '';
+  const hardMute = () => {
+    audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } });
+    eachAudioEl(el => { muteEl(el, true); try { el.pause(); } catch (e) { } });
+    document.querySelectorAll('video,audio').forEach(v => { try { v.muted = true; v.pause(); } catch (e) { } });
+  };
+  window.lumoraAudioState = () => audioCtxs.map(c => c.state).join(',') + '|el:' + (() => { let n = 0, on = 0; eachAudioEl(el => { n++; if (!el.paused && !el.muted) on++; }); return on + '/' + n; })();
+  window.lumoraQuit = () => {
+    if (window.lumoraQuitState) return;
+    window.lumoraQuitState = 'stopping'; window.lumoraHostHidden = true;
+    hardMute();
+    const muteT = setInterval(hardMute, 100);   // se Unity prova a far partire un suono nel frattempo
+    const app = window.LumoraApp && (LumoraApp.exit || LumoraApp.quit);
+    setTimeout(() => {
+      audioCtxs.forEach(c => { try { c.close(); } catch (e) { } });
+      window.lumoraQuitState = 'closed';
+      console.log('LUMORA58 QUIT audio=' + window.lumoraAudioState() + ' app=' + !!app);
+      if (app) { try { if (LumoraApp.exit) LumoraApp.exit(); else LumoraApp.quit(); } catch (e) { } return; }
+      const fin = () => { clearInterval(muteT); hardMute(); document.querySelector('#closed').classList.add('on'); canvas.style.display = 'none'; console.log('LUMORA58 CHIUSO audio=' + window.lumoraAudioState()); };
+      try { if (unity && unity.Quit) unity.Quit().then(fin, fin); else fin(); } catch (e) { fin(); }
+    }, 800);
+  };
+  document.querySelector('#reopen').addEventListener('click', () => location.reload());
   const show = () => { fill.style.width = (shown * 100).toFixed(1) + '%'; pct.textContent = Math.floor(shown * 100) + '%'; };
   const creep = setInterval(() => {
     if (done) return;
