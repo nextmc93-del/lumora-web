@@ -15,16 +15,29 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 /* --- schermata di caricamento: stessa grafica del menu del gioco (sfondo, logo e nastro esportati dal gioco) --- */
 #load{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
   padding:max(3vh,env(safe-area-inset-top)) 4vw max(4vh,env(safe-area-inset-bottom));color:#ffe8a0;font-family:LumoraPixel,monospace;font-weight:normal;-webkit-font-smoothing:none;font-smooth:never;
-  background:#0a1030 url(load_bg.png) center bottom/cover no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;
+  background:#0a1030 url(load_bg.webp) center bottom/cover no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;
   transition:opacity .8s ease}
 #load::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(7,10,34,.15) 0%,rgba(7,10,34,0) 40%,rgba(7,10,34,.55) 78%,rgba(7,10,34,.8) 100%)}
+  background:linear-gradient(180deg,rgba(8,10,33,0) 50%,rgba(8,10,33,.4) 78%,rgba(8,10,33,.66) 100%)}
 #load.out{opacity:0;pointer-events:none}
-#title{position:relative;margin-top:1vh;width:min(64vw,calc(34vh * 178 / 52));animation:bob 3.2s ease-in-out infinite}
-#logo{display:block;width:100%;image-rendering:pixelated;filter:drop-shadow(0 .4vh 0 rgba(0,0,0,.45)) drop-shadow(0 0 2.2vh rgba(255,200,80,.35))}
-#rib{position:absolute;left:50%;top:75%;width:60%;transform:translateX(-50%);image-rendering:pixelated;filter:drop-shadow(0 .3vh 0 rgba(0,0,0,.5))}
-@keyframes bob{50%{transform:translateY(.6vh)}}
-#panel{position:relative;width:min(600px,74vw);display:flex;flex-direction:column;align-items:center;gap:1.6vh}
+/* v118: emblema disegnato da Gab, nello stesso posto e grandezza del menu del gioco (EmbRect118): nessun salto al passaggio.
+   Il cristallo della O è un livello a parte: bagliore che pulsa, riflesso che attraversa le facce, scintille, leggero galleggiare. */
+#title{position:absolute;left:50%;top:1.8vh;width:min(92vw,calc(46vh * 1641 / 768));height:min(calc(92vw * 768 / 1641),46vh);transform:translateX(-50%);image-rendering:auto}
+#logo{display:block;width:100%;height:100%}
+#glow{position:absolute;left:51.2%;top:32.2%;width:11.2%;height:31.8%;background:radial-gradient(closest-side,rgba(115,209,255,.75),rgba(115,209,255,0));animation:glow 3.3s ease-in-out infinite}
+#cri{position:absolute;left:53.14%;top:36.72%;width:7.374%;height:22.79%;animation:cbob 4.2s ease-in-out infinite}
+#cri img{position:absolute;inset:0;width:100%;height:100%}
+#cri i{position:absolute;inset:0;-webkit-mask:url(load_cristallo.webp) center/100% 100% no-repeat;mask:url(load_cristallo.webp) center/100% 100% no-repeat;overflow:hidden}
+#cri i::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-200%) skewX(-18deg);animation:shine 4.2s linear infinite}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes cbob{0%,100%{transform:translateY(-1.8%)}50%{transform:translateY(1.8%)}}
+@keyframes shine{0%{transform:translateX(-200%) skewX(-18deg)}24%,100%{transform:translateX(330%) skewX(-18deg)}}
+.cs{position:absolute;width:.4%;aspect-ratio:1;background:#d1f7ff;opacity:0;animation:rise 3.4s linear infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(calc(46vh * -.25))}}
+.st{position:absolute;width:4.4%;aspect-ratio:1;margin:-2.2% 0 0 -2.2%;opacity:0;animation:star 6s ease-in-out infinite;
+  background:linear-gradient(#fffff0,#fffff0) center/90% 5% no-repeat,linear-gradient(#fffff0,#fffff0) center/5% 90% no-repeat,radial-gradient(closest-side,rgba(255,242,184,.7),transparent)}
+@keyframes star{0%,34%,66%,100%{opacity:0;transform:scale(.6)}50%{opacity:.85;transform:scale(1)}}
+#panel{position:relative;margin-top:auto;width:min(600px,74vw);display:flex;flex-direction:column;align-items:center;gap:1.6vh}
 #msg{color:#fff3c8;font:bold clamp(14px,2.8vh,22px) LumoraPixel,monospace;text-shadow:2px 0 0 #1a0d05,-2px 0 0 #1a0d05,0 2px 0 #1a0d05,0 -2px 0 #1a0d05,2px 2px 0 #1a0d05,0 4px 0 rgba(0,0,0,.5);letter-spacing:.5px;text-align:center;max-width:80vw}
 /* barra in stile UI del gioco: cornice di legno con borchie di metallo, riempimento dorato */
 /* v64: barra con cornice dorata a gradini di pixel, come i pulsanti scelti del gioco (legno scuro, bordo d'oro, angoli a squadra) */
@@ -48,10 +61,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 .spark{position:absolute;width:6px;height:6px;background:#bff4ff;transform:rotate(45deg);box-shadow:0 0 6px 2px rgba(140,230,255,.7);opacity:0;animation:tw 2.8s ease-in-out infinite}
 .spark.g{background:#ffe9a0;box-shadow:0 0 6px 2px rgba(255,210,90,.7)}
 @keyframes tw{0%,100%{opacity:0;transform:rotate(45deg) scale(.4)}45%{opacity:1;transform:rotate(45deg) scale(1)}60%{opacity:.8}}
-@media (prefers-reduced-motion:reduce){#title,.spark,#bar.busy::after{animation:none}}
+@media (prefers-reduced-motion:reduce){#glow,#cri,#cri i::after,.cs,.st,.spark,#bar.busy::after{animation:none}}
 /* v58: schermata dopo "Esci" nel browser (la scheda non si chiude da sola) */
 #closed{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;
-  background:#0a1030 url(load_bg.png) center bottom/cover no-repeat;image-rendering:pixelated;color:#fff3c8;font:bold clamp(15px,3vh,24px) LumoraPixel,monospace;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.8);text-align:center;padding:4vw}
+  background:#0a1030 url(load_bg.webp) center bottom/cover no-repeat;image-rendering:pixelated;color:#fff3c8;font:bold clamp(15px,3vh,24px) LumoraPixel,monospace;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.8);text-align:center;padding:4vw}
 #closed.on{display:flex}
 #closed small{font-weight:normal;font-size:.7em;color:#f3e2b0}
 #closed button{font:bold clamp(14px,2.6vh,20px) LumoraPixel,monospace;color:#fff3c8;text-shadow:0 2px 0 #000;padding:.7em 2.2em;cursor:pointer;
@@ -61,13 +74,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load">
-  <div id="title"><img id="logo" src="load_logo.png" alt="Lumora"><img id="rib" src="load_ribbon.png" alt="Terre Sepolte"></div>
+  <div id="title"><img id="logo" src="load_emblema.webp" alt="Lumora - Terre Sepolte"><div id="glow"></div><div id="cri"><img src="load_cristallo.webp" alt=""><i></i></div></div>
   <div id="panel">
     <div id="msg">Avvio…</div>
     <div id="frame"><i class="c l"></i><i class="c r"></i><div id="bar"><i></i><div id="pct">0%</div></div></div>
     <div id="tip"></div>
   </div>
-  <div id="ver">v117</div>
+  <div id="ver">v118</div>
 </div>
 <div id="closed"><div>Lumora è chiuso</div><small>Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
 <script>
@@ -163,8 +176,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   const load = document.querySelector('#load'), msg = document.querySelector('#msg'), fill = document.querySelector('#bar i');
   const bar = document.querySelector('#bar'), pct = document.querySelector('#pct'), ver = document.querySelector('#ver');
   fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j && j.version) ver.textContent = 'v' + j.version; }).catch(() => {});
+  // v118: scintille che salgono dal cristallo e stelle del medaglione che brillano ogni tanto
+  const ttl = document.querySelector('#title');
+  for (let i = 0; i < 7; i++) { const s = document.createElement('i'); s.className = 'cs'; s.style.left = (54.2 + Math.random() * 5) + '%'; s.style.top = '59%'; s.style.animationDelay = (-Math.random() * 3.4).toFixed(2) + 's'; ttl.appendChild(s); }
+  [[679,165,1],[961,165,1],[817,203,1.35],[662,426,.8],[403,369,.6],[719,124,.5],[1190,318,.5],[1299,387,.6]].forEach((p, i) => { const s = document.createElement('i'); s.className = 'st'; s.style.left = (p[0] / 16.41) + '%'; s.style.top = (p[1] / 7.68) + '%'; s.style.width = (4.4 * p[2]) + '%'; s.style.margin = (-2.2 * p[2]) + '% 0 0 ' + (-2.2 * p[2]) + '%'; s.style.animationDelay = (-i * 1.7) + 's'; ttl.appendChild(s); });
   // scintille sparse sul paesaggio (solo CSS, posizioni casuali)
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 10; i++) {
     const s = document.createElement('i'); s.className = 'spark' + (i % 3 === 0 ? ' g' : '');
     s.style.left = (4 + Math.random() * 92) + '%'; s.style.top = (35 + Math.random() * 55) + '%';
     s.style.animationDelay = (Math.random() * 2.8).toFixed(2) + 's'; s.style.animationDuration = (2.2 + Math.random() * 1.8).toFixed(2) + 's';
@@ -178,6 +195,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     "Consiglio: i boss cambiano attacchi a ogni fase: guarda il preavviso prima del colpo.",
     "Consiglio: c'è sempre un villaggio a poche centinaia di metri dalla casa di Ilvo.",
     "Consiglio: le torri di vedetta, i cerchi di pietre e le tane nascondono bauli con bottino del posto.",
+    "Consiglio: liane, corde e catene dei santuari si scalano: tieni premuto Salta per salire.",
     "Consiglio: il gioco si salva da solo; puoi salvare anche dal menu di pausa."];
   const tipEl = document.querySelector('#tip'); let tipI = Math.floor(Math.random() * tips.length);
   const nextTip = () => { tipEl.style.opacity = 0; setTimeout(() => { tipEl.textContent = tips[tipI++ % tips.length]; tipEl.style.opacity = 1; }, 400); };
