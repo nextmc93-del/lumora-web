@@ -1,5 +1,5 @@
 {
-    "version":  119,
+    "version":  120,
     "files":  [
                   "Build/_WebGLBuild.data.unityweb",
                   "Build/_WebGLBuild.framework.js.unityweb",
@@ -18,10 +18,10 @@
                        "version.json"
                    ],
     "sizes":  {
-                  "Build/_WebGLBuild.data.unityweb":  51660706,
-                  "Build/_WebGLBuild.framework.js.unityweb":  84472,
+                  "Build/_WebGLBuild.data.unityweb":  51673882,
+                  "Build/_WebGLBuild.framework.js.unityweb":  84426,
                   "Build/_WebGLBuild.loader.js":  110343,
-                  "Build/_WebGLBuild.wasm.unityweb":  12274952,
+                  "Build/_WebGLBuild.wasm.unityweb":  12369733,
                   "index.html":  23872,
                   "favicon.ico":  4475,
                   "icon.png":  5162,
@@ -32,11 +32,11 @@
                   "load_font_bold.ttf":  16984
               },
     "sha256":  {
-                   "Build/_WebGLBuild.data.unityweb":  "a3cfa145df1d047ab93579f6fb0bfecacf2b6af7e81c56816aa8814c4c7a89e8",
-                   "Build/_WebGLBuild.framework.js.unityweb":  "7d276cd93d05dfc9eab39bf77b38704e9ef5dd54fe23510d8bd33385df2b9b54",
-                   "Build/_WebGLBuild.loader.js":  "15fa2b667c3b943e8147a50da0b03d9f94d9a5ec849bc13a76ed0a3720e51da5",
-                   "Build/_WebGLBuild.wasm.unityweb":  "bda91777a9cc20298e4b4af7ae28216f6c578a2016f007d4267a0649688d774f",
-                   "index.html":  "7b0e04c98f0aecacff9aa7e218694f93a035f726c7a1973317968e1701db27b8",
+                   "Build/_WebGLBuild.data.unityweb":  "c5bc969cb2c6e0374fe583c0e5e4329c854e9e970fbc28ee9ce73335d7dcede4",
+                   "Build/_WebGLBuild.framework.js.unityweb":  "0cced2c8264d47669036a3ef83107ad84630bce64299752c3ba4d54966dcb434",
+                   "Build/_WebGLBuild.loader.js":  "0482b84bbd242654c1dbeb2354bd03d8ace902be78dd65d0f7c639dea98d29c8",
+                   "Build/_WebGLBuild.wasm.unityweb":  "c47ed56aba077d03c3007ed0cf3e46d95cc32f96dfd2b99023a898e414488407",
+                   "index.html":  "fb23100b1c89e06cda60bb33bd48f6051726beecfb01ef2eb7cb5292d16cfe7b",
                    "favicon.ico":  "1a268ca7b116d7fc7e9eaf20a11fb4749cdc509b2b252ee20c3ec43e598b2211",
                    "icon.png":  "58ad9c28577f69dfa4dad5f70aa686d42b83935e8d5818415e480928d5c366af",
                    "load_bg.webp":  "b9ba3e39c597a7d188992c0321230a89e54cf904b206a64b708154efec047d8c",
