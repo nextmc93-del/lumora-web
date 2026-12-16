@@ -80,9 +80,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     <div id="frame"><i class="c l"></i><i class="c r"></i><div id="bar"><i></i><div id="pct">0%</div></div></div>
     <div id="tip"></div>
   </div>
-  <div id="ver">v121</div>
+  <div id="ver">v122</div>
 </div>
-<div id="closed"><div>Lumora è chiuso</div><small>Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
+<div id="closed"><div id="clT">Lumora è chiuso</div><small id="clS">Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
 <script>
 {
   // --- pausa in background (tasto Home, cambio app, schermo bloccato, chiamata, altra scheda): l'audio di Unity si sospende
@@ -187,18 +187,33 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     s.style.animationDelay = (Math.random() * 2.8).toFixed(2) + 's'; s.style.animationDuration = (2.2 + Math.random() * 1.8).toFixed(2) + 's';
     load.appendChild(s);
   }
-  const tips = ["Consiglio: ogni abilità attiva ha 2 incastri per le gemme (pagina Abilità, K).", "Consiglio: le essenze si incastonano posandole su armi e armature; all'altare le togli o ne fondi 3 uguali.", "Consiglio: in fondo ai sotterranei un Custode protegge un oggetto Unico, uno solo per mondo.",
-    "Consiglio: all'incudine puoi smantellare l'equipaggiamento che non usi; le stelle proteggono i preferiti.",
-    "Consiglio: i materiali più rari si trovano più in profondità: ogni grado rende l'equipaggiamento molto più forte.",
-    "Consiglio: i set completi (elmo, corazza, gambali e guanti) danno un bonus in più.",
-    "Consiglio: la bacheca del villaggio propone missioni nuove ogni giorno.",
-    "Consiglio: i boss cambiano attacchi a ogni fase: guarda il preavviso prima del colpo.",
-    "Consiglio: c'è sempre un villaggio a poche centinaia di metri dalla casa di Ilvo.",
-    "Consiglio: le torri di vedetta, i cerchi di pietre e le tane nascondono bauli con bottino del posto.",
-    "Consiglio: liane, corde e catene dei santuari si scalano: tieni premuto Salta per salire.",
-    "Consiglio: il gioco si salva da solo; puoi salvare anche dal menu di pausa."];
-  const tipEl = document.querySelector('#tip'); let tipI = Math.floor(Math.random() * tips.length);
-  const nextTip = () => { tipEl.style.opacity = 0; setTimeout(() => { tipEl.textContent = tips[tipI++ % tips.length]; tipEl.style.opacity = 1; }, 400); };
+  // v122: lingua della pagina = quella scelta nel gioco (localStorage, scritta dal gioco) o, la prima volta, quella del dispositivo.
+  const TESTI = {
+    it: {"avvio": "Avvio…", "mondo": "Caricamento del mondo…", "dati": "Caricamento dei dati del gioco…", "pronto": "Pronto!", "errore": "Errore: ", "nocar": "non riesco a caricare il gioco.", "chiuso": "Lumora è chiuso", "salvato": "Il gioco è salvato. Puoi chiudere questa scheda.", "riapri": "Riapri", "tips": ["Consiglio: ogni abilità attiva ha 2 incastri per le gemme (pagina Abilità, K).", "Consiglio: le essenze si incastonano posandole su armi e armature; all'altare le togli o ne fondi 3 uguali.", "Consiglio: in fondo ai sotterranei un Custode protegge un oggetto Unico, uno solo per mondo.", "Consiglio: all'incudine puoi smantellare l'equipaggiamento che non usi; le stelle proteggono i preferiti.", "Consiglio: i materiali più rari si trovano più in profondità: ogni grado rende l'equipaggiamento molto più forte.", "Consiglio: i set completi (elmo, corazza, gambali e guanti) danno un bonus in più.", "Consiglio: la bacheca del villaggio propone missioni nuove ogni giorno.", "Consiglio: i boss cambiano attacchi a ogni fase: guarda il preavviso prima del colpo.", "Consiglio: c'è sempre un villaggio a poche centinaia di metri dalla casa di Ilvo.", "Consiglio: le torri di vedetta, i cerchi di pietre e le tane nascondono bauli con bottino del posto.", "Consiglio: liane, corde e catene dei santuari si scalano: tieni premuto Salta per salire.", "Consiglio: il gioco si salva da solo; puoi salvare anche dal menu di pausa."]},
+    en: {"avvio": "Starting…", "mondo": "Loading the world…", "dati": "Loading game data…", "pronto": "Ready!", "errore": "Error: ", "nocar": "the game could not be loaded.", "chiuso": "Lumora is closed", "salvato": "Your game is saved. You can close this tab.", "riapri": "Reopen", "tips": ["Tip: every active skill has 2 gem sockets (Skills page, K).", "Tip: drop essences on weapons and armor to socket them; at the altar you can remove them or fuse 3 of a kind.", "Tip: at the bottom of every dungeon a Keeper guards a Unique item, one per world.", "Tip: at the anvil you can salvage gear you don't use; stars protect your favorites.", "Tip: the rarest materials lie deeper down: each tier makes your gear much stronger.", "Tip: full sets (helmet, chestplate, greaves and gloves) grant an extra bonus.", "Tip: the village notice board offers new quests every day.", "Tip: bosses change their attacks in each phase: watch for the warning before the blow.", "Tip: there is always a village a few hundred meters from Ilvo's house.", "Tip: watchtowers, stone circles and dens hide chests with local loot.", "Tip: you can climb the vines, ropes and chains in shrines: hold Jump to go up.", "Tip: the game saves by itself; you can also save from the pause menu."]},
+    fr: {"avvio": "Démarrage…", "mondo": "Chargement du monde…", "dati": "Chargement des données du jeu…", "pronto": "Prêt\u00a0!", "errore": "Erreur\u00a0: ", "nocar": "impossible de charger le jeu.", "chiuso": "Lumora est fermé", "salvato": "La partie est sauvegardée. Tu peux fermer cet onglet.", "riapri": "Rouvrir", "tips": ["Astuce\u00a0: chaque compétence active a 2 châsses pour les gemmes (page Compétences, K).", "Astuce\u00a0: pose les essences sur tes armes et armures pour les sertir\u00a0; à l'autel, tu peux les retirer ou en fusionner 3 identiques.", "Astuce\u00a0: au fond des donjons, un Gardien protège un objet Unique, un seul par monde.", "Astuce\u00a0: à l'enclume, tu peux démanteler l'équipement inutile\u00a0; les étoiles protègent tes favoris.", "Astuce\u00a0: les matériaux les plus rares sont plus en profondeur\u00a0: chaque grade rend l'équipement bien plus puissant.", "Astuce\u00a0: les ensembles complets (casque, plastron, jambières et gants) donnent un bonus en plus.", "Astuce\u00a0: le tableau d'annonces du village propose de nouvelles quêtes chaque jour.", "Astuce\u00a0: les boss changent d'attaques à chaque phase\u00a0: guette le signal avant le coup.", "Astuce\u00a0: il y a toujours un village à quelques centaines de mètres de la maison d'Ilvo.", "Astuce\u00a0: tours de guet, cercles de pierres et tanières cachent des coffres avec du butin local.", "Astuce\u00a0: lianes, cordes et chaînes des sanctuaires s'escaladent\u00a0: maintiens Saut pour monter.", "Astuce\u00a0: le jeu se sauvegarde tout seul\u00a0; tu peux aussi sauvegarder depuis le menu pause."]},
+    es: {"avvio": "Iniciando…", "mondo": "Cargando el mundo…", "dati": "Cargando los datos del juego…", "pronto": "¡Listo!", "errore": "Error: ", "nocar": "no se puede cargar el juego.", "chiuso": "Lumora está cerrado", "salvato": "La partida está guardada. Puedes cerrar esta pestaña.", "riapri": "Reabrir", "tips": ["Consejo: cada habilidad activa tiene 2 engastes para gemas (página Habilidades, K).", "Consejo: coloca las esencias sobre armas y armaduras para engastarlas; en el altar puedes quitarlas o fundir 3 iguales.", "Consejo: al fondo de las mazmorras, un Guardián protege un objeto Único, uno solo por mundo.", "Consejo: en el yunque puedes desmontar el equipo que no uses; las estrellas protegen tus favoritos.", "Consejo: los materiales más raros están a más profundidad: cada grado hace el equipo mucho más fuerte.", "Consejo: los conjuntos completos (yelmo, coraza, grebas y guantes) dan una bonificación extra.", "Consejo: el tablón de la aldea ofrece misiones nuevas cada día.", "Consejo: los jefes cambian de ataques en cada fase: fíjate en el aviso antes del golpe.", "Consejo: siempre hay una aldea a pocos cientos de metros de la casa de Ilvo.", "Consejo: las torres de vigía, los círculos de piedras y las guaridas esconden cofres con botín del lugar.", "Consejo: las lianas, cuerdas y cadenas de los santuarios se pueden trepar: mantén pulsado Saltar para subir.", "Consejo: el juego se guarda solo; también puedes guardar desde el menú de pausa."]}
+  };
+  let X = TESTI.it;
+  const CODICI = ['it', 'en', 'fr', 'es'];
+  window.lumoraLingua = c => {
+    if (!TESTI[c]) return;
+    const prima = X; X = TESTI[c]; document.documentElement.lang = c;
+    document.querySelector('#clT').textContent = X.chiuso; document.querySelector('#clS').textContent = X.salvato; document.querySelector('#reopen').textContent = X.riapri;
+    for (const k of ['avvio', 'mondo', 'dati', 'pronto']) if (msg.textContent === prima[k]) msg.textContent = X[k];
+    const n = prima.tips.indexOf(tipEl.textContent); if (n >= 0) tipEl.textContent = X.tips[n];
+    try { if (window.LumoraApp && LumoraApp.lingua) LumoraApp.lingua(c); } catch (e) { }   // app Android: schermate di aggiornamento
+  };
+  const tipEl = document.querySelector('#tip'); let tipI = Math.floor(Math.random() * X.tips.length);
+  {
+    let c = 'it';
+    if (!/[?&]old122=1/.test(location.search)) {
+      const u = /[?&]lang=(it|en|fr|es)/.exec(location.search); let n = NaN; try { n = parseInt(localStorage.getItem('lumora_lingua'), 10); } catch (e) { }
+      c = u ? u[1] : n >= 0 && n < 4 ? CODICI[n] : /[?&]shot=/.test(location.search) ? 'it' : (CODICI.includes((navigator.language || 'it').slice(0, 2).toLowerCase()) ? navigator.language.slice(0, 2).toLowerCase() : 'it');
+    }
+    lumoraLingua(c);
+  }
+  const nextTip = () => { tipEl.style.opacity = 0; setTimeout(() => { tipEl.textContent = X.tips[tipI++ % X.tips.length]; tipEl.style.opacity = 1; }, 400); };
   nextTip(); const tipT = setInterval(nextTip, 5500);
   // avanzamento credibile: segue quello reale (download) e, quando manca (compilazione del wasm, avvio), avanza piano da solo
   let real = 0, shown = 0, done = false, readyAt = 0;
@@ -238,8 +253,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     if (done) return;
     const cap = real < 0.9 ? Math.min(0.88, real + 0.1) : 0.985;
     if (shown < cap) shown += Math.max(0.0015, (cap - shown) * (real < 0.9 ? 0.06 : 0.025));
-    if (real >= 0.9) { bar.classList.add('busy'); msg.textContent = shown < 0.94 ? 'Caricamento del mondo…' : 'Avvio…'; }
-    else msg.textContent = real > 0.02 ? 'Caricamento dei dati del gioco…' : 'Avvio…';
+    if (real >= 0.9) { bar.classList.add('busy'); msg.textContent = shown < 0.94 ? X.mondo : X.avvio; }
+    else msg.textContent = real > 0.02 ? X.dati : X.avvio;
     show();
   }, 100);
   const config = {
@@ -259,15 +274,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
       .then(inst => {
         unity = inst; window.unityInstance = inst;
         if (document.hidden) { hostHidden = false; lumoraHostPause(true); }
-        done = true; readyAt = performance.now(); shown = 1; show(); msg.textContent = 'Pronto!'; bar.classList.remove('busy');
+        done = true; readyAt = performance.now(); shown = 1; show(); msg.textContent = X.pronto; bar.classList.remove('busy');
         if (introLive) audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } });
         try { if (window.LumoraApp && LumoraApp.ready) LumoraApp.ready(); } catch (e) { }   // app Android: avvio riuscito
         // il menu del gioco è già disegnato sotto: dissolvenza, senza schermi neri o grigi in mezzo
         whenIntroSettled(() => setTimeout(() => { load.classList.add('out'); clearInterval(tipT); clearInterval(creep); setTimeout(() => { load.style.display = 'none'; }, 900); }, 450));
       })
-      .catch(e => { done = true; bar.classList.remove('busy'); msg.textContent = 'Errore: ' + e; });
+      .catch(e => { done = true; bar.classList.remove('busy'); msg.textContent = X.errore + e; });
   };
-  s.onerror = () => { done = true; msg.textContent = 'Errore: non riesco a caricare il gioco.'; };
+  s.onerror = () => { done = true; msg.textContent = X.errore + X.nocar; };
   document.body.appendChild(s);
 }
 </script>
