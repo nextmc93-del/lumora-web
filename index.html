@@ -14,7 +14,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 #unity-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;background:#0a1030}
 /* --- schermata di caricamento: stessa grafica del menu del gioco (sfondo, logo e nastro esportati dal gioco) --- */
 #load{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:max(3vh,env(safe-area-inset-top)) 4vw max(4vh,env(safe-area-inset-bottom));color:#ffe8a0;font-family:LumoraPixel,monospace;font-weight:normal;-webkit-font-smoothing:none;font-smooth:never;
+  padding:max(3vh,env(safe-area-inset-top)) 4vw max(2.6vh,env(safe-area-inset-bottom));color:#ffe8a0;font-family:LumoraPixel,monospace;font-weight:normal;-webkit-font-smoothing:none;font-smooth:never;
   background:#0a1030 url(load_bg.webp) center bottom/cover no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;
   transition:opacity .8s ease}
 #load::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -37,25 +37,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 .st{position:absolute;width:4.4%;aspect-ratio:1;margin:-2.2% 0 0 -2.2%;opacity:0;animation:star 6s ease-in-out infinite;
   background:linear-gradient(#fffff0,#fffff0) center/90% 5% no-repeat,linear-gradient(#fffff0,#fffff0) center/5% 90% no-repeat,radial-gradient(closest-side,rgba(255,242,184,.7),transparent)}
 @keyframes star{0%,34%,66%,100%{opacity:0;transform:scale(.6)}50%{opacity:.85;transform:scale(1)}}
-#panel{position:relative;margin-top:auto;width:min(600px,74vw);display:flex;flex-direction:column;align-items:center;gap:1.6vh}
-#msg{color:#fff3c8;font:bold clamp(14px,2.8vh,22px) LumoraPixel,monospace;text-shadow:2px 0 0 #1a0d05,-2px 0 0 #1a0d05,0 2px 0 #1a0d05,0 -2px 0 #1a0d05,2px 2px 0 #1a0d05,0 4px 0 rgba(0,0,0,.5);letter-spacing:.5px;text-align:center;max-width:80vw}
-/* barra in stile UI del gioco: cornice di legno con borchie di metallo, riempimento dorato */
-/* v64: barra con cornice dorata a gradini di pixel, come i pulsanti scelti del gioco (legno scuro, bordo d'oro, angoli a squadra) */
-#frame{position:relative;width:calc(100% - 16px);margin:8px 0;height:clamp(20px,4.6vh,32px);padding:5px;background:#3a2412;
-  box-shadow:0 0 0 2px #1a0d05,0 0 0 4px #e2a93a,0 0 0 6px #7a4b12,0 0 0 8px #1a0d05,inset 0 2px 0 #5e3b1c,inset 0 -2px 0 #24150a,0 10px 0 rgba(0,0,0,.35)}
-#frame::before,#frame::after{content:"";position:absolute;top:-8px;width:10px;height:10px;background:#ffd86a;box-shadow:inset -3px -3px 0 #b87414,0 0 0 2px #1a0d05}
-#frame::before{left:-8px}#frame::after{right:-8px}
-#frame i.c{position:absolute;bottom:-8px;width:10px;height:10px;background:#ffd86a;box-shadow:inset -3px -3px 0 #b87414,0 0 0 2px #1a0d05}
-#frame i.c.l{left:-8px}#frame i.c.r{right:-8px}
-#bar{position:relative;width:100%;height:100%;background:#140c26;box-shadow:inset 0 2px 0 #0c0820,0 0 0 1px #2a170a;overflow:hidden}
-#bar i{display:block;height:100%;width:0;background:linear-gradient(#ffe9a0 0,#ffd055 35%,#e3a22a 70%,#a86812 100%);
-  box-shadow:inset 0 -2px 0 rgba(120,60,0,.6),inset 0 2px 0 rgba(255,255,220,.7);transition:width .25s linear;position:relative}
-#bar i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 10px,rgba(255,255,255,.18) 10px 14px);opacity:.6}
-#bar.busy::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,250,210,.55),transparent);animation:sweep 1.3s linear infinite}
+#panel{position:relative;margin-top:auto;width:min(680px,78vw);display:flex;flex-direction:column;align-items:stretch;gap:0}
+/* v135: tutto in basso e piccolo: consiglio, scritta a sinistra e percentuale a destra, filo d'oro sottile con una gemma in punta (come nel gioco, Carico135) */
+#riga{display:flex;justify-content:space-between;align-items:baseline;gap:2vw;margin:1.6vh 0 .7vh}
+#msg,#pct{color:#e6dcc0;font:normal clamp(11px,1.8vh,16px) LumoraPixel,monospace;text-shadow:1px 0 0 #1a0d05,-1px 0 0 #1a0d05,0 1px 0 #1a0d05,0 -1px 0 #1a0d05;letter-spacing:.3px}
+#pct{color:#fff}
+#frame{position:relative;margin:2px;height:clamp(2px,.55vh,4px);background:#170f29;box-shadow:0 0 0 1px #120a08,0 0 0 2px #9e7029,0 0 0 3px #120a08}
+#frame>i{display:none}
+#bar{position:absolute;inset:0;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(#ffe9a0 0 34%,#e3a22a 34% 67%,#c07d1c 67%);transition:width .25s linear}
+#bar.busy::after{content:"";position:absolute;top:0;bottom:0;width:24%;left:-24%;background:linear-gradient(90deg,transparent,rgba(255,250,210,.7),transparent);animation:sweep 1.6s linear infinite}
 @keyframes sweep{to{left:100%}}
-#pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold clamp(11px,2.3vh,16px) LumoraPixel,monospace;color:#fff;text-shadow:2px 0 0 #1a0d05,-2px 0 0 #1a0d05,0 2px 0 #1a0d05,0 -2px 0 #1a0d05}
-#tip{width:100%;min-height:3.6em;padding:1vh 1.6vw;color:#f3e2b0;font:clamp(12px,2.4vh,17px) LumoraPixel,monospace;text-align:center;line-height:1.3;margin-top:calc(.6vh + 6px);min-height:2.9em;width:calc(100% - 12px);display:flex;align-items:center;justify-content:center;
-  background:rgba(22,14,8,.86);box-shadow:0 0 0 2px #1a0d05,0 0 0 4px #8a5a2e,0 0 0 6px #1a0d05,0 6px 0 rgba(0,0,0,.35);text-shadow:2px 2px 0 #000;transition:opacity .4s}
+#punta{position:absolute;top:50%;left:0;width:7px;height:7px;margin:-3.5px;transform:rotate(45deg);background:linear-gradient(135deg,#e8fcff 0 40%,#5cd2f2 41%);box-shadow:0 0 0 1px #0c1c30,0 0 6px 2px rgba(120,225,255,.5);transition:left .25s linear}
+#tip{position:relative;min-height:2.6em;padding:0 3vw;color:#d8cba6;font:clamp(11px,1.8vh,16px) LumoraPixel,monospace;text-align:center;line-height:1.3;display:flex;align-items:flex-end;justify-content:center;text-shadow:1px 1px 0 #000;transition:opacity .4s}
+#cons{position:relative}
 #ver{position:absolute;right:max(1.2vw,env(safe-area-inset-right));bottom:max(1vh,env(safe-area-inset-bottom));font:bold 12px LumoraPixel,monospace;color:#ffd98a;opacity:.85;text-shadow:0 1px 0 #000}
 /* scintille e cristalli che brillano */
 .spark{position:absolute;width:6px;height:6px;background:#bff4ff;transform:rotate(45deg);box-shadow:0 0 6px 2px rgba(140,230,255,.7);opacity:0;animation:tw 2.8s ease-in-out infinite}
@@ -76,11 +71,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 <div id="load">
   <div id="title"><img id="logo" src="load_emblema.webp" alt="Lumora - Terre Sepolte"><div id="glow"></div><div id="cri"><img src="load_cristallo.webp" alt=""><i></i></div></div>
   <div id="panel">
-    <div id="msg">Avvio…</div>
-    <div id="frame"><i class="c l"></i><i class="c r"></i><div id="bar"><i></i><div id="pct">0%</div></div></div>
-    <div id="tip"></div>
+    <div id="cons"><div id="tip"></div></div>
+    <div id="riga"><div id="msg">Avvio…</div><div id="pct">0%</div></div>
+    <div id="frame"><i class="l"></i><i class="r"></i><div id="bar"><i></i></div><div id="punta"></div></div>
   </div>
-  <div id="ver">v134</div>
+  <div id="ver">v135</div>
 </div>
 <div id="closed"><div id="clT">Lumora è chiuso</div><small id="clS">Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
 <script>
@@ -174,7 +169,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   addEventListener('focus', () => { if (!document.hidden) lumoraHostPause(false); });
   const canvas = document.querySelector('#unity-canvas');
   const load = document.querySelector('#load'), msg = document.querySelector('#msg'), fill = document.querySelector('#bar i');
-  const bar = document.querySelector('#bar'), pct = document.querySelector('#pct'), ver = document.querySelector('#ver');
+  const punta = document.querySelector('#punta'), bar = document.querySelector('#bar'), pct = document.querySelector('#pct'), ver = document.querySelector('#ver');
   fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j && j.version) ver.textContent = 'v' + j.version; }).catch(() => {});
   // v118: scintille che salgono dal cristallo e stelle del medaglione che brillano ogni tanto
   const ttl = document.querySelector('#title');
@@ -248,7 +243,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     }, 800);
   };
   document.querySelector('#reopen').addEventListener('click', () => location.reload());
-  const show = () => { fill.style.width = (shown * 100).toFixed(1) + '%'; pct.textContent = Math.floor(shown * 100) + '%'; };
+  const show = () => { fill.style.width = punta.style.left = (shown * 100).toFixed(1) + '%'; pct.textContent = Math.floor(shown * 100) + '%'; };
   const creep = setInterval(() => {
     if (done) return;
     const cap = real < 0.9 ? Math.min(0.88, real + 0.1) : 0.985;
