@@ -75,7 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     <div id="riga"><div id="msg">Avvio…</div><div id="pct">0%</div></div>
     <div id="frame"><i class="l"></i><i class="r"></i><div id="bar"><i></i></div><div id="punta"></div></div>
   </div>
-  <div id="ver">v161</div>
+  <div id="ver">v162</div>
 </div>
 <div id="closed"><div id="clT">Lumora è chiuso</div><small id="clS">Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
 <script>
@@ -149,7 +149,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     hide = !!hide;
     if (window.lumoraQuitState) hide = true;   // v58: dopo "Esci" niente riaccende l'audio (focus, pageshow, ritorno in primo piano)
     if (hide) { window.lumoraHostHidden = true; audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } }); eachAudioEl(el => muteEl(el, true)); }   // v51: anche se era già nascosta
-    if (hide === hostHidden) return;
+    // v162: se la pagina è partita senza fuoco (avviso di Android a tutto schermo) risulta già nascosta ma il gioco va: uscendo si salva lo stesso
+    if (hide === hostHidden && !(hide && unity && !loopStopped && !testShot)) return;
     hostHidden = hide;
     if (!hide) window.lumoraHostHidden = false;
     // v64: in background si ferma anche il ciclo del gioco (nessun fotogramma: tempo, fisica, IA, giorno e notte, crescita,
@@ -162,8 +163,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     // durante l'intro il gioco resta muto: l'audio di Unity riparte solo alla fine del video
     if (!hide) { eachAudioEl(el => muteEl(el, false)); if (!introLive) audioCtxs.forEach(c => { try { c.resume(); } catch (e) { } }); }
   };
+  // v162: pausa chiesta dall'app Android nuova: 1 = aspetta, la pagina chiama LumoraApp.salvato162 quando il disco ha confermato
+  // (solo allora l'app ferma la pagina); 0 = niente da aspettare. La scrittura vera parte già dentro il salvataggio del gioco.
+  const sulDisco = poi => { const D = window.lumoraDisco; if (!D) return false; D.scrivi(poi); return true; };
+  window.lumoraPausa162 = () => {
+    lumoraHostPause(true);
+    return sulDisco(ok => { try { window.lumoraDisco.copia(); } catch (e) { } try { LumoraApp.salvato162(!!ok); } catch (e) { } }) ? 1 : 0;
+  };
   document.addEventListener('visibilitychange', () => lumoraHostPause(document.hidden));
-  addEventListener('pagehide', () => lumoraHostPause(true));
+  addEventListener('pagehide', () => {
+    lumoraHostPause(true);
+    // v162: chiudendo la finestra (X dell'app Windows) il browser si spegne subito: un attimo di attesa, perché finisca di scrivere sul disco
+    if (unity && window.lumoraDisco && !window.LumoraApp && !testShot && !window.lumoraQuitState) { const t = performance.now(); while (performance.now() - t < 160) { } }
+  });
   addEventListener('pageshow', () => { if (!document.hidden) lumoraHostPause(false); });
   addEventListener('blur', () => { if (touchDevice) lumoraHostPause(true); });   // telefono: tendina, chiamata, finestra sopra
   addEventListener('focus', () => { if (!document.hidden) lumoraHostPause(false); });
@@ -233,14 +245,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     hardMute();
     const muteT = setInterval(hardMute, 100);   // se Unity prova a far partire un suono nel frattempo
     const app = window.LumoraApp && (LumoraApp.exit || LumoraApp.quit);
-    setTimeout(() => {
+    // v162: si esce quando il disco ha confermato (almeno 0,8 s come prima, al massimo 5)
+    let uscito = false, confermato = !sulDisco(() => { confermato = true; }); const t0 = performance.now();
+    const attendi = setInterval(() => {
+      const t = performance.now() - t0; if (uscito || t < 800 || (!confermato && t < 5000)) return; uscito = true; clearInterval(attendi);
+      try { if (window.lumoraDisco) window.lumoraDisco.copia(); } catch (e) { }
       audioCtxs.forEach(c => { try { c.close(); } catch (e) { } });
       window.lumoraQuitState = 'closed';
       console.log('LUMORA58 QUIT audio=' + window.lumoraAudioState() + ' app=' + !!app);
       if (app) { try { if (LumoraApp.exit) LumoraApp.exit(); else LumoraApp.quit(); } catch (e) { } return; }
       const fin = () => { clearInterval(muteT); hardMute(); document.querySelector('#closed').classList.add('on'); canvas.style.display = 'none'; console.log('LUMORA58 CHIUSO audio=' + window.lumoraAudioState()); };
       try { if (unity && unity.Quit) unity.Quit().then(fin, fin); else fin(); } catch (e) { fin(); }
-    }, 800);
+    }, 50);
   };
   document.querySelector('#reopen').addEventListener('click', () => location.reload());
   const show = () => { fill.style.width = punta.style.left = (shown * 100).toFixed(1) + '%'; pct.textContent = Math.floor(shown * 100) + '%'; };
@@ -264,7 +280,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   };
   // v159: il file dati grande arriva diviso in pezzi (più piccoli del limite del sito che li ospita): qui si rimettono in fila mentre si
   // caricano, senza tenerne due copie in memoria. L'elenco lo scrive lo script di pubblicazione; se è vuoto (prove) si usa il file intero.
-  const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9297871]];
+  const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9302705]];
   if (PEZZI.length) {
     const vera = window.fetch.bind(window), pausa = ms => new Promise(ok => setTimeout(ok, ms));
     window.fetch = (u, o) => {
