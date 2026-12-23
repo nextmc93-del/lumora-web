@@ -1,0 +1,36 @@
+14:35:25.747 Lumora per iOS, app 1, iPhone iOS 26.2
+14:35:30.780 wasm scompattato: 103786567 byte
+14:35:30.796 scaricata la versione 168
+14:35:30.799 avvio il gioco v168
+14:35:35.884 warn: navigator.mediaDevices not supported by this browser. Webcam access will not be available. Try hosting the page over HTTPS, because some browsers disable webcam access when insecure HTTP is being used.
+14:35:47.921 il gioco è al menu dopo 22 s
+14:35:50.485 warn: Shader 'Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling' is not supported (in 'Blit FSR Upscaling'). PostProcessing render passes will not execute.
+
+14:35:59.797 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa false, errore 1285, fotogrammi 3, disegno 1702x900 su 832x440x3, colori 252 213 124 255 253 213 128 255 138 147 206 255 130 139 197 255, sicura true, rtc function
+14:36:17.713 grafica persa
+14:36:18.208 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 37442, fotogrammi 5, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:36:34.301 warn: navigator.mediaDevices not supported by this browser. Webcam access will not be available. Try hosting the page over HTTPS, because some browsers disable webcam access when insecure HTTP is being used.
+14:36:45.384 il gioco è al menu dopo 79 s
+14:36:45.984 warn: Shader 'Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling' is not supported (in 'Blit FSR Upscaling'). PostProcessing render passes will not execute.
+
+14:36:52.113 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa false, errore 1285, fotogrammi 3, disegno 1702x900 su 832x440x3, colori 252 213 124 255 253 213 128 255 114 124 189 255 135 146 205 255, sicura true, rtc function
+14:36:52.507 grafica persa
+14:36:56.986 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 37442, fotogrammi 5, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:37:05.823 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 521, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:37:15.792 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 1118, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:37:25.786 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 1714, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:37:35.780 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 2314, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:37:45.807 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 2915, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:37:55.808 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 3511, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:38:05.794 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 4111, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:38:15.797 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 4711, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:38:25.822 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 5309, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:38:35.808 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 5908, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:38:45.843 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 6503, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:38:55.813 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 7101, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:39:05.799 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 7700, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:39:19.157 log: LUMORA stato: fuoco true, nascosta false, fermo undefined, persa true, errore 0, fotogrammi 8291, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:39:29.743 log: LUMORA stato: fuoco true, nascosta false, fermo true, persa true, errore 0, fotogrammi 8293, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:39:35.790 log: LUMORA stato: fuoco true, nascosta false, fermo true, persa true, errore 0, fotogrammi 8645, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:39:45.793 log: LUMORA stato: fuoco true, nascosta false, fermo true, persa true, errore 0, fotogrammi 9143, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
+14:39:55.830 log: LUMORA stato: fuoco true, nascosta false, fermo true, persa true, errore 0, fotogrammi 9736, disegno 1702x900 su 832x440x3, colori 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0, sicura true, rtc function
