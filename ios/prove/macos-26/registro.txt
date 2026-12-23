@@ -1,0 +1,6 @@
+13:51:31.636 Lumora per iOS, app 1, iPhone iOS 26.5
+13:51:32.102 avvio il gioco v168
+13:51:36.102 warn: navigator.mediaDevices not supported by this browser. Webcam access will not be available. Try hosting the page over HTTPS, because some browsers disable webcam access when insecure HTTP is being used.
+13:51:49.404 il gioco è al menu dopo 17 s
+13:51:49.886 warn: Shader 'Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling' is not supported (in 'Blit FSR Upscaling'). PostProcessing render passes will not execute.
+
