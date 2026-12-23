@@ -1,0 +1,47 @@
+13:42:21.097 Lumora per iOS, app 1, iPhone iOS 26.2
+13:42:25.783 avvio il gioco v168
+13:42:36.022 warn: navigator.mediaDevices not supported by this browser. Webcam access will not be available. Try hosting the page over HTTPS, because some browsers disable webcam access when insecure HTTP is being used.
+13:43:09.457 il gioco è al menu dopo 47 s
+13:43:10.589 warn: Shader 'Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling' is not supported (in 'Blit FSR Upscaling'). PostProcessing render passes will not execute.
+
+13:43:28.750 error: Uncaught exception from main loop:
+13:43:28.751 error: TypeError: null is not an object (evaluating 'GL.shaders[id].shaderType=shaderType&1?"vs":"fs"') _glCreateShader@blob:lumora://gioco/c7f8f10b-b300-40bb-a0e3-86b53b26d167:9:304158
+212632@wasm-function[212632]
+214351@wasm-function[214351]
+212915@wasm-function[212915]
+194501@wasm-function[194501]
+195290@wasm-function[195290]
+195288@wasm-function[195288]
+219135@wasm-function[219135]
+101489@wasm-function[101489]
+220331@wasm-function[220331]
+invoke_vii@blob:lumora://gioco/c7f8f10b-b300-40bb-a0e3-86b53b26d167:9:583868
+51518@wasm-function[51518]
+220344@wasm-function[220344]
+invoke_viii@blob:lumora://gioco/c7f8f10b-b300-40bb-a0e3-86b53b26d167:9:584345
+51505@wasm-function[51505]
+220336@wasm-function[220336]
+invoke_viiii@blob:lumora://gioco/c7f8f10b-b300-40bb-a0e3-86b53b26d167:9:584923
+51497@wasm-function[51497]
+101304@wasm-function[101304]
+220336@wasm-function[220336]
+invoke_viiii@blob:lumora://gioco/c7f8f10b-b300-40bb-a0e3-86b53b26d167:9:584923
+101333@wasm-function[101333]
+190909@wasm-function[190909]
+193740@wasm-function[193740]
+220329@wasm-function[220329]
+invoke_iiii@blob:lumora://gioco/c7f8f10b-b300-40bb-a0e3-86b53b26d167:9:584022
+193723@wasm-function[193723]
+193848@wasm-function[193848]
+216337@wasm-function[216337]
+216340@wasm-function[216340]
+195799@wasm-function[195799]
+213913@wasm-function[213913]
+196263@wasm-function[196263]
+215695@wasm-function[215695]
+215695@wasm-function[215695]
+220282@wasm-function[220282]
+220332@wasm-function[220332]
+@blob:lumora://gioco/c7f8f10b-b300-40
+13:43:28.752 error: Halting program.
+13:43:28.752 errore: TypeError: null is not an object (evaluating 'GL.shaders[id].shaderType=shaderType&1?"vs":"fs"') blob:lumora://gioco/c7f8f10b-b300-40bb-a0e3-86b53b26d167:9
