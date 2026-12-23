@@ -83,6 +83,8 @@ final class Pagina: NSObject, WKURLSchemeHandler {
       ['log', 'warn', 'error'].forEach(k => { const v = console[k].bind(console); console[k] = (...a) => { v(...a); const s = a.map(x => x && x.stack ? x + ' ' + x.stack : String(x)).join(' '); if (k !== 'log' || s.includes('LUMORA')) manda('registro', k + ': ' + s.slice(0, 1500)); }; });
       addEventListener('error', e => manda('registro', 'errore: ' + e.message + ' ' + e.filename + ':' + e.lineno));
       addEventListener('unhandledrejection', e => manda('registro', 'promessa: ' + (e.reason && e.reason.stack || e.reason)));
+      // iOS a volte toglie la scheda grafica alla pagina (memoria, app a lungo in background): il gioco non può continuare e va ricaricato
+      addEventListener('webglcontextlost', e => { if (e.target && e.target.id === 'unity-canvas') manda('grafica'); }, true);
       // la pagina toglie la selezione a tutto: su iOS così nei campi di testo non si riesce a scrivere
       const st = document.createElement('style'); st.textContent = 'input,textarea{-webkit-user-select:text!important;user-select:text!important}';
       document.documentElement.appendChild(st);

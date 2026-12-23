@@ -98,6 +98,7 @@ final class GameController: UIViewController, WKScriptMessageHandler, WKNavigati
         case "copia" where a.count > 3: copie.scrivi(a[1], a[2], a[3])
         case "togli" where a.count > 1: copie.togli(a[1])
         case "salvato": Registro.scrivi("salvataggio " + (a.last == "1" ? "sul disco" : "non confermato")); fineBackground()
+        case "grafica": Registro.scrivi("grafica persa"); ricarica()
         case "exit": esci()
         default: break
         }
@@ -137,14 +138,16 @@ final class GameController: UIViewController, WKScriptMessageHandler, WKNavigati
         if let u = u, u.scheme == "https" { UIApplication.shared.open(u) }
     }
 
-    /// iOS chiude la pagina se usa troppa memoria: la prima volta si riparte da soli, se ricapita subito lo si dice.
-    func webViewWebContentProcessDidTerminate(_ w: WKWebView) {
+    /// iOS chiude la pagina se usa troppa memoria.
+    func webViewWebContentProcessDidTerminate(_ w: WKWebView) { Registro.scrivi("pagina chiusa da iOS"); ricarica() }
+
+    /// La prima volta si riparte da soli, se ricapita subito lo si dice.
+    private func ricarica() {
         let subito = Date().timeIntervalSince(ultimaCaduta) < 120
         ultimaCaduta = Date()
-        Registro.scrivi("pagina chiusa da iOS" + (subito ? " di nuovo" : ""))
         fineBackground()
         guard schermata == nil else { return }
-        guard subito else { w.load(URLRequest(url: Pagina.inizio)); return }
+        guard subito else { web.load(URLRequest(url: Pagina.inizio)); return }
         apriSchermata()
         schermata?.riprova = { [weak self] in self?.chiudiSchermata(); self?.web.load(URLRequest(url: Pagina.inizio)) }
         schermata?.mostra(titolo: "Lumora", info: "", avviso: Lingua.t("iOS ha chiuso il gioco perché la memoria era piena.\nI mondi sono salvati: chiudi le altre app e riprova."), colore: Colori.avviso, riprova: Lingua.t("Riprova adesso"))
