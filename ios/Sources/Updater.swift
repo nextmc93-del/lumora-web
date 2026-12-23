@@ -135,7 +135,8 @@ final class Updater {
                     if codice == 416 { throw Errore(motivo: "file scaricato rovinato (impronta diversa)") }
                 }
                 if attesi > 0 && fatti < attesi { throw Errore(motivo: "la rete si è interrotta") }
-                if (attesi > 0 && fatti != attesi) || (impronta != nil && (try Self.sha(out)) != impronta!.lowercased()) {
+                let buona = try impronta.map { try Self.sha(out) == $0.lowercased() } ?? true
+                if (attesi > 0 && fatti != attesi) || !buona {
                     throw Errore(motivo: "file scaricato rovinato (impronta diversa)")
                 }
                 avanzamento?(prima + fatti, totale)
