@@ -1,0 +1,271 @@
+14:56:10.129 Lumora per iOS, app 1, iPhone iOS 26.2
+14:56:16.903 wasm scompattato: 103786567 byte
+14:56:16.912 scaricata la versione 168
+14:56:16.921 avvio il gioco v168
+14:56:33.132 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima 8192, compresse WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1, grandi {}
+14:56:38.786 warn: navigator.mediaDevices not supported by this browser. Webcam access will not be available. Try hosting the page over HTTPS, because some browsers disable webcam access when insecure HTTP is being used.
+14:56:39.404 grafica persa
+14:56:43.139 log: LUMORA gl: errore 37442 da bufferData(34962,64,35044), texture 0.0 MB, buffer 0.0 MB
+14:56:43.139 error: Texture has out of range width (got 4 max supported 0)
+
+14:56:43.139 error: No texture data is available to upload.
+
+14:56:43.140 error: Texture has out of range width (got 4 max supported 0)
+
+14:56:43.140 error: No texture data is available to upload.
+
+14:56:43.140 error: Texture has out of range width (got 4 max supported 0)
+
+14:56:43.140 error: No texture data is available to upload.
+
+14:56:43.141 error: Texture has out of range width (got 16 max supported 0)
+
+14:56:43.141 error: No texture data is available to upload.
+
+14:56:43.141 error: Texture has out of range width (got 4 max supported 0)
+
+14:56:43.141 error: No texture data is available to upload.
+
+14:56:43.142 error: Texture has out of range width (got 4 max supported 0)
+
+14:56:43.142 error: No texture data is available to upload.
+
+14:56:43.142 error: Texture has out of range width (got 4 max supported 0)
+
+14:56:43.142 error: No texture data is available to upload.
+
+14:56:43.142 error: Texture has out of range width (got 256 max supported 0)
+
+14:56:43.143 error: No texture data is available to upload.
+
+14:56:43.143 error: Texture has out of range width (got 64 max supported 0)
+
+14:56:43.143 error: No texture data is available to upload.
+
+14:56:43.143 error: Texture has out of range width (got 1024 max supported 0)
+
+14:56:43.143 error: No texture data is available to upload.
+
+14:56:43.143 error: Texture has out of range width (got 1 max supported 0)
+
+14:56:43.143 error: There is no texture data available to upload.
+
+14:56:43.143 error: Texture has out of range width (got 16 max supported 0)
+
+14:56:43.144 error: No texture data is available to upload.
+
+14:56:43.144 error: Texture has out of range width (got 1 max supported 0)
+
+14:56:43.144 error: Texture2DArray has out of range length (got 1 max supported slices 0)
+
+14:56:43.144 error: Texture has out of range width (got 1 max supported 0)
+
+14:56:43.144 error: There is no texture data available to upload.
+
+14:56:43.144 error: Texture has out of range width (got 4 max supported 0)
+
+14:56:43.144 error: No texture data is available to upload.
+
+14:56:43.145 error: Texture has out of range width (got 4 max supported 0)
+
+14:56:43.145 error: Texture has out of range width (got 4 max supported 0)
+
+14:56:43.145 error: No texture data is available to upload.
+
+14:56:43.145 error: Texture has out of range width (got 256 max supported 0)
+
+14:56:43.145 error: No texture data is available to upload.
+
+14:56:43.839 warn: Texture 'LDR_LLL1_9' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.840 warn: Texture 'LDR_LLL1_23' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.840 warn: Texture 'LDR_LLL1_2' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.840 warn: Texture 'LDR_LLL1_17' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.840 warn: Texture 'LDR_LLL1_31' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.840 warn: Texture 'LDR_LLL1_25' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.841 warn: Texture 'DebugFont' with size 256x128 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.841 warn: Texture 'LDR_LLL1_4' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.841 warn: Texture 'LDR_LLL1_6' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.841 warn: Texture 'LDR_LLL1_14' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.841 warn: Texture 'LDR_LLL1_15' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.842 warn: Texture 'SearchTex' with size 64x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.842 warn: Texture 'LDR_LLL1_3' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.842 warn: Texture 'LDR_LLL1_0' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.842 warn: Texture 'LDR_LLL1_30' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.842 warn: Texture 'LDR_LLL1_10' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.842 warn: Texture 'LDR_LLL1_16' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.843 warn: Texture 'LDR_LLL1_24' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.845 warn: Texture 'LDR_LLL1_12' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.846 warn: Texture 'LDR_LLL1_7' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.846 warn: Texture 'LDR_LLL1_27' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.846 warn: Texture 'LDR_LLL1_20' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.846 warn: Texture 'LDR_LLL1_26' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.846 warn: Texture 'AreaTex' with size 160x560 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.846 warn: Texture 'LDR_LLL1_18' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.846 warn: Texture 'LDR_LLL1_19' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.846 warn: Texture 'LDR_LLL1_1' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.847 warn: Texture 'LDR_LLL1_13' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.847 warn: Texture 'LDR_LLL1_21' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.847 warn: Texture 'LDR_LLL1_0' with size 64x64 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.847 warn: Texture 'LDR_LLL1_5' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.847 warn: Texture 'LDR_LLL1_8' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.847 warn: Texture 'LDR_LLL1_22' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.847 warn: Texture 'BayerMatrix' with size 4x4 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.848 warn: Texture 'LDR_LLL1_29' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.848 warn: Texture 'LDR_LLL1_11' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.848 warn: Texture 'LDR_LLL1_28' with size 16x16 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:43.848 warn: Shader 'Universal Render Pipeline/2D/Sprite-Unlit-Default' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.848 warn: Shader 'Hidden/Universal Render Pipeline/LutBuilderLdr' uses 8 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.848 warn: Shader 'Hidden/Universal Render Pipeline/CameraMotionBlur' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.849 warn: Shader 'Hidden/TerrainEngine/Details/UniversalPipeline/BillboardWavingDoublePass' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.850 warn: Shader 'Hidden/Universal Render Pipeline/TemporalAA' uses 3 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.851 warn: Shader 'Hidden/Universal Render Pipeline/TemporalAA' uses 4 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.853 warn: Shader 'Hidden/Universal Render Pipeline/TemporalAA' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.854 warn: Shader 'Hidden/Universal Render Pipeline/Scaling Setup' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.854 warn: Shader 'Hidden/CoreSRP/CoreCopy' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.859 warn: Shader 'Hidden/Shadow2DUnshadowSprite' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.860 warn: Shader 'Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.860 warn: Shader 'Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.860 warn: Shader 'Hidden/Universal Render Pipeline/GaussianDepthOfField' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.860 warn: Shader 'Hidden/Universal Render Pipeline/GaussianDepthOfField' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.861 warn: Shader 'Hidden/Universal Render Pipeline/GaussianDepthOfField' uses 3 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.861 warn: Shader 'Hidden/ShadowProjected2D' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.861 warn: Shader 'Hidden/Shadow2DShadowSprite' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.861 warn: Shader 'Hidden/Universal Render Pipeline/LutBuilderHdr' uses 8 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.861 warn: Shader 'Hidden/Universal Render Pipeline/Sampling' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.861 warn: Shader 'Hidden/Universal Render Pipeline/LensFlareDataDriven' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.862 warn: Shader 'Hidden/Universal Render Pipeline/LensFlareDataDriven' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.862 warn: Shader 'Hidden/Universal/CoreBlit' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.862 warn: Shader 'Hidden/Light2D' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.862 warn: Shader 'Hidden/Light2D' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.862 warn: Shader 'Hidden/Light2D' uses 3 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.862 warn: Shader 'Hidden/Universal/CoreBlitColorAndDepth' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.863 warn: Shader 'Hidden/Universal/CoreBlitColorAndDepth' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.863 warn: Shader 'Hidden/Universal Render Pipeline/UberPost' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.863 warn: Shader 'Hidden/Universal Render Pipeline/UberPost' uses 3 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.863 warn: Shader 'Hidden/Universal Render Pipeline/UberPost' uses 4 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.863 warn: Shader 'Hidden/Universal Render Pipeline/UberPost' uses 6 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.863 warn: Shader 'Hidden/Universal Render Pipeline/UberPost' uses 5 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.864 warn: Shader 'Hidden/Universal Render Pipeline/Bloom' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.874 warn: Shader 'Hidden/Universal Render Pipeline/Bloom' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.877 warn: Shader 'Hidden/Universal Render Pipeline/BokehDepthOfField' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.877 warn: Shader 'Hidden/Universal Render Pipeline/BokehDepthOfField' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.877 warn: Shader 'Hidden/Universal Render Pipeline/BokehDepthOfField' uses 3 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.878 warn: Shader 'Hidden/Universal Render Pipeline/FinalPost' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.879 warn: Shader 'Hidden/Universal Render Pipeline/FinalPost' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.879 warn: Shader 'Hidden/Universal Render Pipeline/CopyDepth' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.879 warn: Shader 'Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.880 warn: Shader 'Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing' uses 3 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.880 warn: Shader 'Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.880 warn: Shader 'Hidden/Universal Render Pipeline/Stop NaN' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.881 warn: Shader 'Hidden/Universal Render Pipeline/LensFlareScreenSpace' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.881 warn: Shader 'Hidden/Universal Render Pipeline/LensFlareScreenSpace' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.882 warn: Shader 'Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.882 warn: Shader 'Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass' uses 3 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.882 warn: Shader 'Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass' uses 2 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.882 warn: Shader 'Hidden/Universal Render Pipeline/PaniniProjection' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:43.882 warn: Shader 'Sprites/Default' uses 1 texture parameters, more than the 0 supported by the current graphics device.
+
+14:56:44.216 warn: Texture 'Soft' with size 1x1 was too large for graphics device maximum supported texture size (0x0). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+
+14:56:44.342 error: Texture has out of range width (got 16 max supported 0)
+
+14:56:44.348 errore: undefined blob:lumora://gioco/f02d80dc-c997-4913-882f-3ebd5aeae37a:9
+14:56:44.352 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:56:54.354 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:57:04.358 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:57:14.365 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:57:24.358 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:57:34.359 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:57:44.356 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:57:54.361 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:58:04.364 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:58:14.360 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:58:24.362 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
+14:58:34.370 log: LUMORA gl: texture 0 = 0.0 MB, render 0.0 MB, buffer 0.0 MB, disegni 0, massima null, compresse , grandi {}
