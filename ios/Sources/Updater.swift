@@ -157,16 +157,14 @@ final class Updater {
     // MARK: rete
 
     /// Richiesta sincrona che consegna i byte man mano. Ritorna 200, 206 o 416; gli altri codici sono errori.
-    private func richiesta(_ url: URL, da: Int, attesa: Double, daCapo: () throws -> Void = {}, dati: @escaping (Data) throws -> Void) throws -> Int {
+    private func richiesta(_ url: URL, da: Int, attesa: Double, daCapo: @escaping () throws -> Void = {}, dati: @escaping (Data) throws -> Void) throws -> Int {
         var r = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: attesa)
         r.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
         if da > 0 { r.setValue("bytes=\(da)-", forHTTPHeaderField: "Range") }
-        return try withoutActuallyEscaping(daCapo) { capo in
-            let s = Scarico(da: da, daCapo: capo, dati: dati)
-            blocco.lock(); scarico = s; blocco.unlock()
-            defer { blocco.lock(); scarico = nil; blocco.unlock() }
-            return try s.esegui(r)
-        }
+        let s = Scarico(da: da, daCapo: daCapo, dati: dati)
+        blocco.lock(); scarico = s; blocco.unlock()
+        defer { blocco.lock(); scarico = nil; blocco.unlock() }
+        return try s.esegui(r)
     }
 
     private final class Scarico: NSObject, URLSessionDataDelegate {
