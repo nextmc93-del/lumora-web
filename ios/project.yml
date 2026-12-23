@@ -45,16 +45,6 @@ targets:
         LSApplicationCategoryType: public.app-category.games
         NSLocalNetworkUsageDescription: Serve per giocare in multiplayer con chi è sulla stessa rete.
         ITSAppUsesNonExemptEncryption: false
-  LumoraUITests:
-    type: bundle.ui-testing
-    platform: iOS
-    sources: [UITests]
-    dependencies: [{ target: Lumora }]
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: it.gab.lumora.uitests
-        GENERATE_INFOPLIST_FILE: "YES"
 schemes:
   Lumora:
-    build: { targets: { Lumora: all, LumoraUITests: [test] } }
-    test: { targets: [LumoraUITests] }
+    build: { targets: { Lumora: all } }

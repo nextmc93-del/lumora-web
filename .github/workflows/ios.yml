@@ -26,6 +26,7 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f ios/prove && git commit -qm "App iPhone: file da installare" && for i in 1 2 3; do git fetch -q --depth 2 origin $GITHUB_REF_NAME && git rebase -q --onto FETCH_HEAD HEAD~1 && git push origin HEAD:$GITHUB_REF_NAME && break; sleep 5; done || true
   prova:
+    if: github.event_name == 'workflow_dispatch'   # solo a richiesta: i Mac senza GPU vera di GitHub perdono la grafica dopo pochi fotogrammi
     strategy: { fail-fast: false, matrix: { mac: [macos-15-intel, macos-15, macos-26] } }   # si guarda il primo che parte
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 40
