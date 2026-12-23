@@ -9,7 +9,7 @@ permissions: { contents: write }
 concurrency: { group: ios, cancel-in-progress: true }
 jobs:
   ipa:
-    runs-on: macos-26
+    runs-on: macos-15-intel   # i Mac arm64 di GitHub restano spesso in coda
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +20,18 @@ jobs:
           cd ios && xcodebuild -project Lumora.xcodeproj -scheme Lumora -configuration Release -sdk iphoneos -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build -quiet
           mkdir -p /tmp/ipa/Payload prove && cp -R /tmp/dd/Build/Products/Release-iphoneos/Lumora.app /tmp/ipa/Payload/
           (cd /tmp/ipa && zip -qry Lumora.ipa Payload) && cp /tmp/ipa/Lumora.ipa prove/
+      - name: Salva il risultato
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ios/prove && git commit -qm "App iPhone: file da installare" && for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done || true
+  prova:
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: cd ios && xcodegen && mkdir -p prove
       - name: Prova nel simulatore
         run: |
           cd ios
@@ -40,4 +52,4 @@ jobs:
         if: always()
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f ios/prove && git commit -qm "App iPhone: file da installare e foto della prova" && git pull -q --rebase && git push || true
+          git add -f ios/prove && git commit -qm "App iPhone: foto della prova" && for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done || true
