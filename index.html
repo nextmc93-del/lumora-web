@@ -75,10 +75,22 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     <div id="riga"><div id="msg">Avvio…</div><div id="pct">0%</div></div>
     <div id="frame"><i class="l"></i><i class="r"></i><div id="bar"><i></i></div><div id="punta"></div></div>
   </div>
-  <div id="ver">v168</div>
+  <div id="ver">v169</div>
 </div>
 <div id="closed"><div id="clT">Lumora è chiuso</div><small id="clS">Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
 <script>
+{
+  // v169: limite dei fotogrammi. Unity nel browser disegna a ogni turno dello schermo e ignora il limite chiesto dal gioco: su un telefono a 120 Hz
+  // erano 120 disegni al secondo anche in pausa. Qui si salta il turno: lumoraFps(0) = tutti, 20 = menu e pausa quando nessuno tocca, 30 = risparmio
+  // batteria, 60 = telefono (solo se lo schermo va a 100 Hz o più, se no resta il suo ritmo).
+  const vero = window.requestAnimationFrame.bind(window); let limite = 0, passato = -1e9, giro = 0, periodo = 16.7; const ultimi = [];
+  window.lumoraFps = n => { limite = n > 0 ? n : 0; }; window.lumoraFpsOra = () => limite;
+  window.requestAnimationFrame = f => vero(function turno(t) {
+    if (t !== giro) { const d = t - giro; giro = t; if (d > 3 && d < 60) { ultimi.push(d); if (ultimi.length > 40) ultimi.shift(); periodo = Math.min(...ultimi); } }
+    if (limite && t !== passato && !(limite >= 60 && periodo > 10)) { if (t - passato < 1000 / limite - periodo * 0.4) { vero(turno); return; } }
+    passato = t; f(t);
+  });
+}
 {
   // --- pausa in background (tasto Home, cambio app, schermo bloccato, chiamata, altra scheda): l'audio di Unity si sospende
   //     e il gioco apre il menu di pausa; al ritorno resta in pausa e la musica riparte quando il giocatore riprende
@@ -141,18 +153,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
       ctx.__lmRev = null;
       if (typeof OfflineAudioContext !== 'undefined' && ctx instanceof OfflineAudioContext) return null;
       try {
-        const sr = ctx.sampleRate, RT = 1.7, n = Math.round(sr * RT), ir = ctx.createBuffer(2, n, sr), pre = Math.round(sr * 0.018);
+        // v169: sul telefono la stanza e' a un canale e dura 0,9 s (prima due canali e 1,7 s): stesso timbro, circa un terzo del lavoro
+        const lieve = /Android|Mobi|iPhone|iPad/.test(navigator.userAgent) && !/[?&]old169=1/.test(location.search), CH = lieve ? 1 : 2, RT = 1.7;
+        const sr = ctx.sampleRate, n = Math.round(sr * (lieve ? 0.9 : RT)), ir = ctx.createBuffer(CH, n, sr), pre = Math.round(sr * 0.018);
         let seme = 1671; const caso = () => { seme = (seme * 1664525 + 1013904223) >>> 0; return seme / 2147483648 - 1; };
-        for (let c = 0; c < 2; c++) {
+        for (let c = 0; c < CH; c++) {
           const d = ir.getChannelData(c); let lp = 0;
           for (let i = pre; i < n; i++) {
             const t = (i - pre) / sr, k = 0.12 + 0.5 * Math.exp(-t * 3.2);   // la coda si scurisce come nella roccia
-            lp += (caso() - lp) * k; d[i] = lp * Math.exp(-6.9 * t / RT) * Math.min(1, t / 0.012);
+            lp += (caso() - lp) * k; d[i] = lp * Math.exp(-6.9 * t / RT) * Math.min(1, t / 0.012) * (lieve ? Math.min(1, (n - i) / (sr * 0.3)) : 1);
           }
           [[0.019, 0.55], [0.031, 0.42], [0.047, 0.34], [0.068, 0.25]].forEach((e, j) => { d[Math.round(sr * (e[0] + (c ? 0.0021 : 0) * (j + 1)))] += e[1] * (j & 1 ? -1 : 1); });
         }
         const bus = ctx.createGain(), taglio = ctx.createBiquadFilter(), conv = ctx.createConvolver(), out = ctx.createGain();
         taglio.type = 'highpass'; taglio.frequency.value = 140; conv.buffer = ir; out.gain.value = 0;
+        if (lieve) { bus.channelCount = 1; bus.channelCountMode = 'explicit'; }
         conn.call(bus, taglio); conn.call(conv, out); conn.call(out, ctx.destination);
         const S = { ctx, bus, taglio, conv, out, acceso: false, t: 0 };
         ctx.__lmRev = S; stanze.push(S); applica(S);
@@ -207,8 +222,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   let unity = null, hostHidden = false, introLive = false, loopStopped = false;
   const testShot = /[?&]shot=/.test(location.search) && !/[?&]shot=v64bg/.test(location.search);
   const touchDevice = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
-  window.lumoraHostPause = (hide) => {
+  window.lumoraHostPause = (hide, vero) => {
     hide = !!hide;
+    // v169: con altri giocatori la sola perdita del fuoco (tendina, finestra sopra) non ferma il mondo; il secondo piano vero sì
+    if (hide && !vero && window.lumoraMulti169 && !document.hidden) return;
     if (window.lumoraQuitState) hide = true;   // v58: dopo "Esci" niente riaccende l'audio (focus, pageshow, ritorno in primo piano)
     if (hide) { window.lumoraHostHidden = true; audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } }); eachAudioEl(el => muteEl(el, true)); }   // v51: anche se era già nascosta
     // v162: se la pagina è partita senza fuoco (avviso di Android a tutto schermo) risulta già nascosta ma il gioco va: uscendo si salva lo stesso
@@ -229,7 +246,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   // (solo allora l'app ferma la pagina); 0 = niente da aspettare. La scrittura vera parte già dentro il salvataggio del gioco.
   const sulDisco = poi => { const D = window.lumoraDisco; if (!D) return false; D.scrivi(poi); return true; };
   window.lumoraPausa162 = () => {
-    lumoraHostPause(true);
+    lumoraHostPause(true, true);
     return sulDisco(ok => { try { window.lumoraDisco.copia(); } catch (e) { } try { LumoraApp.salvato162(!!ok); } catch (e) { } }) ? 1 : 0;
   };
   document.addEventListener('visibilitychange', () => lumoraHostPause(document.hidden));
@@ -342,7 +359,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   };
   // v159: il file dati grande arriva diviso in pezzi (più piccoli del limite del sito che li ospita): qui si rimettono in fila mentre si
   // caricano, senza tenerne due copie in memoria. L'elenco lo scrive lo script di pubblicazione; se è vuoto (prove) si usa il file intero.
-  const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9371977]];
+  const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9409422]];
   if (PEZZI.length) {
     const vera = window.fetch.bind(window), pausa = ms => new Promise(ok => setTimeout(ok, ms));
     window.fetch = (u, o) => {
