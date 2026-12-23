@@ -57,6 +57,9 @@ final class GameController: UIViewController, WKScriptMessageHandler, WKNavigati
         // senza "Safari" nel nome Unity non riconosce il browser
         c.applicationNameForUserAgent = "Version/\(UIDevice.current.systemVersion) Safari/604.1"
         c.userContentController.addUserScript(WKUserScript(source: Pagina.ponte, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        if let f = ProcessInfo.processInfo.environment["LUMORA_PROVA_JS"], let t = try? String(contentsOfFile: f, encoding: .utf8) {
+            c.userContentController.addUserScript(WKUserScript(source: t, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         c.userContentController.add(Debole(self), name: "lumora")
         web = WKWebView(frame: view.bounds, configuration: c)
         web.isOpaque = false; web.backgroundColor = Colori.notte
@@ -150,7 +153,7 @@ final class GameController: UIViewController, WKScriptMessageHandler, WKNavigati
         let subito = Date().timeIntervalSince(ultimaCaduta) < 120
         ultimaCaduta = Date()
         fineBackground()
-        guard schermata == nil else { return }
+        guard schermata == nil, ProcessInfo.processInfo.environment["LUMORA_PROVA_JS"] == nil else { return }
         guard subito else { web.load(URLRequest(url: Pagina.inizio)); return }
         apriSchermata()
         schermata?.riprova = { [weak self] in self?.chiudiSchermata(); self?.web.load(URLRequest(url: Pagina.inizio)) }
