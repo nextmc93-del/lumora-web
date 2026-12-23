@@ -85,6 +85,9 @@ final class Pagina: NSObject, WKURLSchemeHandler {
       addEventListener('unhandledrejection', e => manda('registro', 'promessa: ' + (e.reason && e.reason.stack || e.reason)));
       // iOS a volte toglie la scheda grafica alla pagina (memoria, app a lungo in background): il gioco non può continuare e va ricaricato
       addEventListener('webglcontextlost', e => { if (e.target && e.target.id === 'unity-canvas') manda('grafica'); }, true);
+      // la pagina si mette in pausa quando perde il fuoco: qui la pausa la decide l'app (chiamate, tendina, cambio app), perché una
+      // WKWebView perde il fuoco anche da sola, all'avvio o con la tastiera, e il gioco resterebbe fermo sullo schermo vuoto
+      addEventListener('blur', e => { if (e.target === window) e.stopImmediatePropagation(); }, true);
       // la pagina toglie la selezione a tutto: su iOS così nei campi di testo non si riesce a scrivere
       const st = document.createElement('style'); st.textContent = 'input,textarea{-webkit-user-select:text!important;user-select:text!important}';
       document.documentElement.appendChild(st);

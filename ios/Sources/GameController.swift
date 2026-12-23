@@ -91,7 +91,11 @@ final class GameController: UIViewController, WKScriptMessageHandler, WKNavigati
     func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {
         guard let a = m.body as? [String], let nome = a.first else { return }
         switch nome {
-        case "ready": Registro.scrivi("il gioco è al menu dopo \(Int(Date().timeIntervalSince(avvio))) s")
+        case "ready":
+            Registro.scrivi("il gioco è al menu dopo \(Int(Date().timeIntervalSince(avvio))) s")
+            web.becomeFirstResponder()
+            if schermata == nil && UIApplication.shared.applicationState == .active { js("window.lumoraHostPause&&lumoraHostPause(false)") }
+            js("setTimeout(()=>console.log('LUMORA stato: fuoco '+document.hasFocus()+', nascosta '+document.hidden+', fermo '+window.lumoraLoopStopped+', sicura '+isSecureContext+', rtc '+typeof RTCPeerConnection+', '+innerWidth+'x'+innerHeight),3000)")
         case "registro" where a.count > 1: Registro.scrivi(a[1])
         case "lingua" where a.count > 1: Lingua.salva(a[1])
         case "schermo" where a.count > 1: UIApplication.shared.isIdleTimerDisabled = a[1] == "1"
