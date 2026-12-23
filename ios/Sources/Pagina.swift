@@ -93,4 +93,23 @@ final class Pagina: NSObject, WKURLSchemeHandler {
       document.documentElement.appendChild(st);
     })();
     """
+
+    /// Prove automatiche nel simulatore (LUMORA_PROVA = [[secondi, x, y, durata ms], ...], x e y da 0 a 1): tocca lo schermo del gioco
+    /// e ogni 10 secondi scrive nel registro come sta la pagina.
+    static let prova = """
+    (passi => {
+      const c = document.querySelector('#unity-canvas'); let giri = 0, id = 100;
+      const conta = () => { giri++; requestAnimationFrame(conta); }; conta();
+      const stato = () => requestAnimationFrame(() => {
+        const q = document.createElement('canvas'); q.width = q.height = 4; const x = q.getContext('2d'); let colore = '';
+        try { x.drawImage(c, 0, 0, 4, 4); colore = Array.from(x.getImageData(1, 1, 2, 2).data).join(' '); } catch (e) { colore = e; }
+        const g = c.getContext('webgl2');
+        console.log('LUMORA stato: fuoco ' + document.hasFocus() + ', nascosta ' + document.hidden + ', fermo ' + window.lumoraLoopStopped + ', persa ' + (g && g.isContextLost()) + ', errore ' + (g && g.getError()) + ', fotogrammi ' + giri + ', disegno ' + c.width + 'x' + c.height + ' su ' + innerWidth + 'x' + innerHeight + 'x' + devicePixelRatio + ', colori ' + colore + ', sicura ' + isSecureContext + ', rtc ' + typeof RTCPeerConnection);
+      });
+      setInterval(stato, 10000); setTimeout(stato, 1000);
+      const tocca = (tipo, x, y, n) => { const t = new Touch({ identifier: n, target: c, clientX: x * innerWidth, clientY: y * innerHeight, pageX: x * innerWidth, pageY: y * innerHeight });
+        const giu = tipo === 'touchend' ? [] : [t]; c.dispatchEvent(new TouchEvent(tipo, { bubbles: true, cancelable: true, touches: giu, targetTouches: giu, changedTouches: [t] })); };
+      passi.forEach(([s, x, y, d]) => setTimeout(() => { const n = id++; tocca('touchstart', x, y, n); setTimeout(() => tocca('touchend', x, y, n), d || 120); }, s * 1000));
+    })
+    """
 }

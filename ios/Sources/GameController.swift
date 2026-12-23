@@ -95,7 +95,7 @@ final class GameController: UIViewController, WKScriptMessageHandler, WKNavigati
             Registro.scrivi("il gioco è al menu dopo \(Int(Date().timeIntervalSince(avvio))) s")
             web.becomeFirstResponder()
             if schermata == nil && UIApplication.shared.applicationState == .active { js("window.lumoraHostPause&&lumoraHostPause(false)") }
-            js("setTimeout(()=>console.log('LUMORA stato: fuoco '+document.hasFocus()+', nascosta '+document.hidden+', fermo '+window.lumoraLoopStopped+', sicura '+isSecureContext+', rtc '+typeof RTCPeerConnection+', '+innerWidth+'x'+innerHeight),3000)")
+            if let p = ProcessInfo.processInfo.environment["LUMORA_PROVA"] { js(Pagina.prova + "(" + p + ")") }
         case "registro" where a.count > 1: Registro.scrivi(a[1])
         case "lingua" where a.count > 1: Lingua.salva(a[1])
         case "schermo" where a.count > 1: UIApplication.shared.isIdleTimerDisabled = a[1] == "1"
