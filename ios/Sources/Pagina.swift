@@ -1,0 +1,91 @@
+import WebKit
+
+/// Serve alla pagina i file del gioco dall'indirizzo lumora://gioco/ e le risposte immediate dell'app (lumora://gioco/__app/...).
+final class Pagina: NSObject, WKURLSchemeHandler {
+    static let schema = "lumora", inizio = URL(string: "lumora://gioco/index.html")!
+    var cartella: URL?
+    /// Risponde alle richieste sincrone di LumoraApp (nome, argomento).
+    var risposta: (String, String) -> String = { _, _ in "" }
+    private var vivi = Set<ObjectIdentifier>()   // solo thread principale
+    private let coda = DispatchQueue(label: "lumora.file", qos: .userInitiated, attributes: .concurrent)
+
+    func webView(_ w: WKWebView, start t: WKURLSchemeTask) {
+        guard let u = t.request.url else { return }
+        let p = String(u.path.dropFirst())
+        if p.hasPrefix("__app/") {
+            let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "q" }?.value ?? ""
+            let d = Data(risposta(String(p.dropFirst(6)), q).utf8)
+            t.didReceive(Self.testata(u, 200, "text/plain; charset=utf-8", d.count)); t.didReceive(d); t.didFinish()
+            return
+        }
+        let id = ObjectIdentifier(t)
+        vivi.insert(id)
+        let f = cartella.flatMap { Updater.sicuro(p) ? $0.appendingPathComponent(p) : nil }
+        coda.async { [weak self] in
+            func consegna(_ f: @escaping () -> Void) -> Bool {
+                DispatchQueue.main.sync { guard let s = self, s.vivi.contains(id) else { return false }; f(); return true }
+            }
+            guard let f = f, let h = try? FileHandle(forReadingFrom: f) else {
+                _ = consegna { t.didReceive(Self.testata(u, 404, "text/plain", 0)); t.didFinish(); self?.vivi.remove(id) }
+                return
+            }
+            defer { try? h.close() }
+            let testa = (try? h.read(upToCount: 4)) ?? Data()
+            try? h.seek(toOffset: 0)
+            guard consegna({ t.didReceive(Self.testata(u, 200, Self.tipo(p, testa), Updater.dimensione(f))) }) else { return }
+            var avanti = true
+            while avanti {
+                avanti = autoreleasepool {
+                    guard let d = try? h.read(upToCount: 1 << 20), !d.isEmpty else { return false }
+                    return consegna { t.didReceive(d) }
+                }
+            }
+            _ = consegna { t.didFinish(); self?.vivi.remove(id) }
+        }
+    }
+
+    func webView(_ w: WKWebView, stop t: WKURLSchemeTask) { vivi.remove(ObjectIdentifier(t)) }
+
+    private static func testata(_ u: URL, _ codice: Int, _ tipo: String, _ n: Int) -> HTTPURLResponse {
+        HTTPURLResponse(url: u, statusCode: codice, httpVersion: "HTTP/1.1", headerFields: [
+            "Content-Type": tipo, "Content-Length": String(n), "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store"])!
+    }
+
+    private static func tipo(_ p: String, _ testa: Data) -> String {
+        if testa == Data([0, 0x61, 0x73, 0x6d]) { return "application/wasm" }
+        switch (p as NSString).pathExtension {
+        case "html": return "text/html; charset=utf-8"
+        case "js": return "application/javascript; charset=utf-8"
+        case "css": return "text/css; charset=utf-8"
+        case "json": return "application/json; charset=utf-8"
+        case "png": return "image/png"
+        case "webp": return "image/webp"
+        case "jpg": return "image/jpeg"
+        case "ico": return "image/x-icon"
+        case "ttf": return "font/ttf"
+        default: return "application/octet-stream"
+        }
+    }
+
+    /// La stessa interfaccia LumoraApp dell'app Android. Quello che chiede una risposta passa da una richiesta sincrona.
+    static let ponte = """
+    (() => {
+      const manda = (n, ...a) => { try { webkit.messageHandlers.lumora.postMessage([n, ...a.map(String)]); } catch (e) { } };
+      const chiedi = (n, q) => { const x = new XMLHttpRequest(); x.open('GET', '/__app/' + n + '?q=' + encodeURIComponent(q || ''), false); x.send(); return x.responseText; };
+      window.LumoraApp = {
+        ready: () => manda('ready'), exit: () => manda('exit'), quit: () => manda('exit'),
+        updateStatus: () => chiedi('stato'), salvato162: ok => manda('salvato', ok ? 1 : 0),
+        copia162: (nome, numero, testo) => { manda('copia', nome, numero, testo); return true; },
+        copie162: () => chiedi('copie'), leggiCopia162: nome => chiedi('leggi', nome), togliCopia162: nome => manda('togli', nome),
+        schermo169: acceso => manda('schermo', acceso ? 1 : 0), lingua: c => manda('lingua', c)
+      };
+      // registro dell'app: errori, avvisi e i messaggi LUMORA del gioco
+      ['log', 'warn', 'error'].forEach(k => { const v = console[k].bind(console); console[k] = (...a) => { v(...a); const s = a.map(x => x && x.stack ? x + ' ' + x.stack : String(x)).join(' '); if (k !== 'log' || s.includes('LUMORA')) manda('registro', k + ': ' + s.slice(0, 1500)); }; });
+      addEventListener('error', e => manda('registro', 'errore: ' + e.message + ' ' + e.filename + ':' + e.lineno));
+      addEventListener('unhandledrejection', e => manda('registro', 'promessa: ' + (e.reason && e.reason.stack || e.reason)));
+      // la pagina toglie la selezione a tutto: su iOS così nei campi di testo non si riesce a scrivere
+      const st = document.createElement('style'); st.textContent = 'input,textarea{-webkit-user-select:text!important;user-select:text!important}';
+      document.documentElement.appendChild(st);
+    })();
+    """
+}
