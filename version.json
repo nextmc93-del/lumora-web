@@ -1,5 +1,5 @@
 {
-    "version":  171,
+    "version":  172,
     "minApk":  41,
     "files":  [
                   "Build/_WebGLBuild.data.unityweb.part0",
@@ -23,10 +23,10 @@
     "sizes":  {
                   "Build/_WebGLBuild.data.unityweb.part0":  20971520,
                   "Build/_WebGLBuild.data.unityweb.part1":  20971520,
-                  "Build/_WebGLBuild.data.unityweb.part2":  9432720,
-                  "Build/_WebGLBuild.framework.js.unityweb":  95771,
+                  "Build/_WebGLBuild.data.unityweb.part2":  9456730,
+                  "Build/_WebGLBuild.framework.js.unityweb":  95764,
                   "Build/_WebGLBuild.loader.js":  110344,
-                  "Build/_WebGLBuild.wasm.unityweb":  16791146,
+                  "Build/_WebGLBuild.wasm.unityweb":  16865621,
                   "index.html":  38862,
                   "favicon.ico":  4475,
                   "icon.png":  5162,
@@ -37,13 +37,13 @@
                   "load_font_bold.ttf":  16984
               },
     "sha256":  {
-                   "Build/_WebGLBuild.data.unityweb.part0":  "e2dd2a11854e0649e9d9a5a1f4e4c0c14f7ebfc3f35a2d0f93b26090c881bb70",
-                   "Build/_WebGLBuild.data.unityweb.part1":  "67c43e3cc5f8e50675b16fdeeee0097ccfefe44f2344d3857da06abb730eb9ed",
-                   "Build/_WebGLBuild.data.unityweb.part2":  "735069bd738e226b41855e5e223c0dab41241146e2f4e05a61eb07b87cf33f8c",
-                   "Build/_WebGLBuild.framework.js.unityweb":  "e4e6f663d0d6f210fabd7253e4dc43fa6e20935939edf97b903558a1ac1a9a18",
-                   "Build/_WebGLBuild.loader.js":  "7a478d477bd47ba23f109ca8fa6ea61d267156d16b2b15f893f885a32faf613b",
-                   "Build/_WebGLBuild.wasm.unityweb":  "718958253a06544e8a968c2f1c02a63f6b12048f0b88abad92e55db915db5d85",
-                   "index.html":  "5fa866f35eaf1e0d0d83896453ea94a4048d21189075d42a5dda49521bbe7d10",
+                   "Build/_WebGLBuild.data.unityweb.part0":  "c2608adaef5499dda799dca2cb6c163a156234ffb31d566848fab0b220fac555",
+                   "Build/_WebGLBuild.data.unityweb.part1":  "e727434b922a73bf3567149b295ad0ef70685cf0046399b42ef131405186fee6",
+                   "Build/_WebGLBuild.data.unityweb.part2":  "cb9530ac0f4ac68cb29a799d6978db82f5658181a13e7260d9042b638953a8ac",
+                   "Build/_WebGLBuild.framework.js.unityweb":  "cf4b4c4e7996397199361f3d8cdc7b64bcf9544a6db949ecd3728599728b8f0e",
+                   "Build/_WebGLBuild.loader.js":  "7352f818bb58066562b17d9b9ddcd5ccbc71ab16aa9af798758de5a67db4e598",
+                   "Build/_WebGLBuild.wasm.unityweb":  "1d3056fd0fc9cca5e6a6070f159903c8703e9f2958030e18579a62c21f218b14",
+                   "index.html":  "4a9453fcf73448fd7b2551c2cd177f0a076805ebb1d9f7900e686b8428c91c0b",
                    "favicon.ico":  "1a268ca7b116d7fc7e9eaf20a11fb4749cdc509b2b252ee20c3ec43e598b2211",
                    "icon.png":  "58ad9c28577f69dfa4dad5f70aa686d42b83935e8d5818415e480928d5c366af",
                    "load_bg.webp":  "2a1b968ade0dd92df2d7a261a3c01a6a2fbb9d3fc5d69209e3ec39469ec6ae22",
