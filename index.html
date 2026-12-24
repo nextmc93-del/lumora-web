@@ -75,7 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     <div id="riga"><div id="msg">Avvio…</div><div id="pct">0%</div></div>
     <div id="frame"><i class="l"></i><i class="r"></i><div id="bar"><i></i></div><div id="punta"></div></div>
   </div>
-  <div id="ver">v170</div>
+  <div id="ver">v171</div>
 </div>
 <div id="closed"><div id="clT">Lumora è chiuso</div><small id="clS">Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
 <script>
@@ -359,7 +359,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   };
   // v159: il file dati grande arriva diviso in pezzi (più piccoli del limite del sito che li ospita): qui si rimettono in fila mentre si
   // caricano, senza tenerne due copie in memoria. L'elenco lo scrive lo script di pubblicazione; se è vuoto (prove) si usa il file intero.
-  const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9417321]];
+  const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9432720]];
   if (PEZZI.length) {
     const vera = window.fetch.bind(window), pausa = ms => new Promise(ok => setTimeout(ok, ms));
     window.fetch = (u, o) => {
