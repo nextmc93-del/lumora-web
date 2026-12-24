@@ -1,0 +1,50 @@
+name: Lumora
+options:
+  bundleIdPrefix: it.gab
+  deploymentTarget: { iOS: "15.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  Lumora:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Assets.xcassets
+      # sfondo, emblema e caratteri della schermata di download: gli stessi file della pagina del gioco
+      - { path: ../load_bg.webp, buildPhase: resources }
+      - { path: ../load_emblema.webp, buildPhase: resources }
+      - { path: ../load_cristallo.webp, buildPhase: resources }
+      - { path: ../load_font.ttf, buildPhase: resources }
+      - { path: ../load_font_bold.ttf, buildPhase: resources }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: it.gab.lumora
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Lumora
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: it
+        CFBundleLocalizations: [it, en, fr, es]
+        UILaunchScreen: { UIColorName: Notte }
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        LSApplicationCategoryType: public.app-category.games
+        NSLocalNetworkUsageDescription: Serve per giocare in multiplayer con chi è sulla stessa rete.
+        ITSAppUsesNonExemptEncryption: false
+schemes:
+  Lumora:
+    build: { targets: { Lumora: all } }

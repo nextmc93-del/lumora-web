@@ -1,0 +1,63 @@
+# Compila l'app per iPhone (ios/) e la prova nel simulatore. Il file Lumora.ipa non è firmato: lo firma chi lo installa.
+name: App iPhone
+on:
+  push:
+    branches: ["claude/project-thread-5ihshw"]
+    paths: ["ios/**", ".github/workflows/ios.yml", "!ios/prove/**"]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: ios, cancel-in-progress: true }
+jobs:
+  ipa:
+    runs-on: macos-15-intel # i Mac arm64 di GitHub restano spesso in coda
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - run: curl -fsSL -o /tmp/x.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q /tmp/x.zip -d /tmp && echo /tmp/xcodegen/bin >> $GITHUB_PATH
+      - run: cd ios && xcodegen
+      - name: App per iPhone
+        run: |
+          cd ios && xcodebuild -project Lumora.xcodeproj -scheme Lumora -configuration Release -sdk iphoneos -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build -quiet
+          mkdir -p /tmp/ipa/Payload prove && cp -R /tmp/dd/Build/Products/Release-iphoneos/Lumora.app /tmp/ipa/Payload/
+          (cd /tmp/ipa && zip -qry Lumora.ipa Payload) && cp /tmp/ipa/Lumora.ipa prove/
+      - name: Salva il risultato
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ios/prove && git commit -qm "App iPhone: file da installare" && for i in 1 2 3; do git fetch -q --depth 2 origin $GITHUB_REF_NAME && git rebase -q --onto FETCH_HEAD HEAD~1 && git push origin HEAD:$GITHUB_REF_NAME && break; sleep 5; done || true
+  prova:
+    if: github.event_name == 'workflow_dispatch'   # solo a richiesta: i Mac senza GPU vera di GitHub perdono la grafica dopo pochi fotogrammi
+    strategy: { fail-fast: false, matrix: { mac: [macos-15-intel, macos-15, macos-26] } }   # si guarda il primo che parte
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - run: curl -fsSL -o /tmp/x.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q /tmp/x.zip -d /tmp && echo /tmp/xcodegen/bin >> $GITHUB_PATH
+      - run: cd ios && xcodegen && mkdir -p prove/${{ matrix.mac }}
+      - name: Prova nel simulatore
+        run: |
+          cd ios; P=prove/${{ matrix.mac }}
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone') and 'Pro' in x['name']][-1])")
+          xcrun simctl boot "$ID" &
+          xcodebuild -project Lumora.xcodeproj -target Lumora -configuration Release -sdk iphonesimulator ARCHS=$(uname -m) SYMROOT=/tmp/sim CODE_SIGNING_ALLOWED=NO build -quiet
+          xcrun simctl bootstatus "$ID"
+          xcrun simctl install "$ID" /tmp/sim/Release-iphonesimulator/Lumora.app
+          foto() { xcrun simctl io "$ID" screenshot "/tmp/$1.png" > /dev/null 2>&1 && sips -s format jpeg -Z 1300 "/tmp/$1.png" --out "$P/$1.jpg" > /dev/null || true; }
+          app() { date; xcrun simctl launch "$ID" "$1" || true; }
+          # tocchi: crea mondo, nuovo personaggio, classe, conferma (due volte), poi joystick a destra e un colpo
+          export SIMCTL_CHILD_LUMORA_PROVA_JS=$PWD/prova/gl.js
+          export SIMCTL_CHILD_LUMORA_PROVA='[[12,0.5,0.6,250],[20,0.87,0.885,250],[28,0.18,0.366,250],[36,0.83,0.88,250],[44,0.83,0.88,250],[52,0.81,0.876,250],[56,0.81,0.876,250],[100,0.17,0.72,3000],[110,0.6,0.5,1500]]'
+          app it.gab.lumora; sleep 4; foto 01_download
+          for i in 1 2 3 4 5 6 7 8 9; do sleep 14; foto 02_partita_$i; done
+          app com.apple.Preferences; sleep 6; app it.gab.lumora; sleep 6; foto 03_ritorno
+          system_profiler SPDisplaysDataType | tail -20; sysctl -n hw.memsize hw.ncpu
+          xcrun simctl terminate "$ID" it.gab.lumora || true
+          app it.gab.lumora
+          for i in 1 2 3; do sleep 15; foto 04_secondo_$i; done
+          D=$(xcrun simctl get_app_container "$ID" it.gab.lumora data) && cp "$D"/Documents/registro*.txt "$P"/ || true
+          for f in ~/Library/Logs/DiagnosticReports/*Lumora*; do [ -f "$f" ] && head -c 60000 "$f" > "$P/crash_$(basename "$f").txt"; done || true
+      - name: Salva il risultato
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ios/prove && git commit -qm "App iPhone: foto della prova" && for i in 1 2 3; do git fetch -q --depth 2 origin $GITHUB_REF_NAME && git rebase -q --onto FETCH_HEAD HEAD~1 && git push origin HEAD:$GITHUB_REF_NAME && break; sleep 5; done || true
