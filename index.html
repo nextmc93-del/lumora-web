@@ -6,13 +6,11 @@
 <title>Lumora</title>
 <link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="icon.png">
 <style>
-/* v64: lo stesso carattere del gioco (Pixel Operator, licenza CC0), niente font di sistema */
 @font-face{font-family:LumoraPixel;src:url(load_font.ttf) format('truetype');font-weight:normal;font-display:block}
 @font-face{font-family:LumoraPixel;src:url(load_font_bold.ttf) format('truetype');font-weight:bold;font-display:block}
 html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 *{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box}canvas{outline:none}
 #unity-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;background:#0a1030}
-/* --- schermata di caricamento: stessa grafica del menu del gioco (sfondo, logo e nastro esportati dal gioco) --- */
 #load{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
   padding:max(3vh,env(safe-area-inset-top)) 4vw max(2.6vh,env(safe-area-inset-bottom));color:#ffe8a0;font-family:LumoraPixel,monospace;font-weight:normal;-webkit-font-smoothing:none;font-smooth:never;
   background:#0a1030 url(load_bg.webp) 40.6% bottom/cover no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;
@@ -20,8 +18,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 #load::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(8,10,33,0) 50%,rgba(8,10,33,.4) 78%,rgba(8,10,33,.66) 100%)}
 #load.out{opacity:0;pointer-events:none}
-/* v118: emblema disegnato da Gab, nello stesso posto e grandezza del menu del gioco (EmbRect118): nessun salto al passaggio.
-   Il cristallo della O è un livello a parte: bagliore che pulsa, riflesso che attraversa le facce, scintille, leggero galleggiare. */
 #title{position:absolute;left:50%;top:1.8vh;width:min(92vw,calc(46vh * 1641 / 768));height:min(calc(92vw * 768 / 1641),46vh);transform:translateX(-50%);image-rendering:auto}
 #logo{display:block;width:100%;height:100%}
 #glow{position:absolute;left:51.2%;top:32.2%;width:11.2%;height:31.8%;background:radial-gradient(closest-side,rgba(115,209,255,.75),rgba(115,209,255,0));animation:glow 3.3s ease-in-out infinite}
@@ -38,7 +34,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
   background:linear-gradient(#fffff0,#fffff0) center/90% 5% no-repeat,linear-gradient(#fffff0,#fffff0) center/5% 90% no-repeat,radial-gradient(closest-side,rgba(255,242,184,.7),transparent)}
 @keyframes star{0%,34%,66%,100%{opacity:0;transform:scale(.6)}50%{opacity:.85;transform:scale(1)}}
 #panel{position:relative;margin-top:auto;width:min(680px,78vw);display:flex;flex-direction:column;align-items:stretch;gap:0}
-/* v135: tutto in basso e piccolo: consiglio, scritta a sinistra e percentuale a destra, filo d'oro sottile con una gemma in punta (come nel gioco, Carico135) */
 #riga{display:flex;justify-content:space-between;align-items:baseline;gap:2vw;margin:1.6vh 0 .7vh}
 #msg,#pct{color:#e6dcc0;font:normal clamp(11px,1.8vh,16px) LumoraPixel,monospace;text-shadow:1px 0 0 #1a0d05,-1px 0 0 #1a0d05,0 1px 0 #1a0d05,0 -1px 0 #1a0d05;letter-spacing:.3px}
 #pct{color:#fff}
@@ -52,12 +47,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 #tip{position:relative;min-height:2.6em;padding:0 3vw;color:#d8cba6;font:clamp(11px,1.8vh,16px) LumoraPixel,monospace;text-align:center;line-height:1.3;display:flex;align-items:flex-end;justify-content:center;text-shadow:1px 1px 0 #000;transition:opacity .4s}
 #cons{position:relative}
 #ver{position:absolute;right:max(1.2vw,env(safe-area-inset-right));bottom:max(1vh,env(safe-area-inset-bottom));font:bold 12px LumoraPixel,monospace;color:#ffd98a;opacity:.85;text-shadow:0 1px 0 #000}
-/* scintille e cristalli che brillano */
 .spark{position:absolute;width:6px;height:6px;background:#bff4ff;transform:rotate(45deg);box-shadow:0 0 6px 2px rgba(140,230,255,.7);opacity:0;animation:tw 2.8s ease-in-out infinite}
 .spark.g{background:#ffe9a0;box-shadow:0 0 6px 2px rgba(255,210,90,.7)}
 @keyframes tw{0%,100%{opacity:0;transform:rotate(45deg) scale(.4)}45%{opacity:1;transform:rotate(45deg) scale(1)}60%{opacity:.8}}
 @media (prefers-reduced-motion:reduce){#glow,#cri,#cri i::after,.cs,.st,.spark,#bar.busy::after{animation:none}}
-/* v58: schermata dopo "Esci" nel browser (la scheda non si chiude da sola) */
 #closed{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;
   background:#0a1030 url(load_bg.webp) 40.6% bottom/cover no-repeat;image-rendering:pixelated;color:#fff3c8;font:bold clamp(15px,3vh,24px) LumoraPixel,monospace;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.8);text-align:center;padding:4vw}
 #closed.on{display:flex}
@@ -67,7 +60,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 </style>
 </head>
 <body>
-<canvas id="unity-canvas" tabindex="-1"></canvas>
+<canvas id="unity-canvas" tabindex="-1" data-l="ACAgICAgdnUZKiAzKXUeKiIuICEoby5hLSA5ICAkbBIsLSAoKTkobxAuOjRtM3I3fWJ6by5hfmV/eX9wfnh/eg=="></canvas>
 <div id="load">
   <div id="title"><img id="logo" src="load_emblema.webp" alt="Lumora - Terre Sepolte"><div id="glow"></div><div id="cri"><img src="load_cristallo.webp" alt=""><i></i></div></div>
   <div id="panel">
@@ -75,339 +68,323 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
     <div id="riga"><div id="msg">Avvio…</div><div id="pct">0%</div></div>
     <div id="frame"><i class="l"></i><i class="r"></i><div id="bar"><i></i></div><div id="punta"></div></div>
   </div>
-  <div id="ver">v176</div>
+  <div id="ver">v177</div>
 </div>
 <div id="closed"><div id="clT">Lumora è chiuso</div><small id="clS">Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
 <script>
 {
-  // v169: limite dei fotogrammi. Unity nel browser disegna a ogni turno dello schermo e ignora il limite chiesto dal gioco: su un telefono a 120 Hz
-  // erano 120 disegni al secondo anche in pausa. Qui si salta il turno: lumoraFps(0) = tutti, 20 = menu e pausa quando nessuno tocca, 30 = risparmio
-  // batteria, 60 = telefono (solo se lo schermo va a 100 Hz o più, se no resta il suo ritmo).
-  const vero = window.requestAnimationFrame.bind(window); let limite = 0, passato = -1e9, giro = 0, periodo = 16.7; const ultimi = [];
-  window.lumoraFps = n => { limite = n > 0 ? n : 0; }; window.lumoraFpsOra = () => limite;
-  window.requestAnimationFrame = f => vero(function turno(t) {
-    if (t !== giro) { const d = t - giro; giro = t; if (d > 3 && d < 60) { ultimi.push(d); if (ultimi.length > 40) ultimi.shift(); periodo = Math.min(...ultimi); } }
-    if (limite && t !== passato && !(limite >= 60 && periodo > 10)) { if (t - passato < 1000 / limite - periodo * 0.4) { vero(turno); return; } }
-    passato = t; f(t);
-  });
+const vero = window.requestAnimationFrame.bind(window); let limite = 0, passato = -1e9, giro = 0, periodo = 16.7; const ultimi = [];
+window.lumoraFps = n => { limite = n > 0 ? n : 0; }; window.lumoraFpsOra = () => limite;
+window.requestAnimationFrame = f => vero(function turno(t) {
+if (t !== giro) { const d = t - giro; giro = t; if (d > 3 && d < 60) { ultimi.push(d); if (ultimi.length > 40) ultimi.shift(); periodo = Math.min(...ultimi); } }
+if (limite && t !== passato && !(limite >= 60 && periodo > 10)) { if (t - passato < 1000 / limite - periodo * 0.4) { vero(turno); return; } }
+passato = t; f(t);
+});
 }
 {
-  // --- pausa in background (tasto Home, cambio app, schermo bloccato, chiamata, altra scheda): l'audio di Unity si sospende
-  //     e il gioco apre il menu di pausa; al ritorno resta in pausa e la musica riparte quando il giocatore riprende
-  const audioCtxs = window.lumoraAudioCtxs = [];
-  ['AudioContext', 'webkitAudioContext'].forEach(n => {
-    const AC = window[n]; if (!AC) return;
-    // v42: durante il video d'introduzione Unity non può riaccendere il suo audio (lo fa da sé ai tocchi e a intervalli)
-    // v43: prove automatiche mute (mute=1 nell'indirizzo): l'audio di Unity non parte mai
-    const testMute = /[?&]mute=1/.test(location.search); window.lumoraTestMute = testMute;
-    // v51: in background (app nascosta) nessun resume passa: Unity lo chiede da sé a ogni suono nuovo (JS_Sound_ResumeIfNeeded,
-    // per esempio il suono della pausa subito dopo) e così la musica ripartiva con l'app chiusa
-    const Wrapped = function (...a) { const c = new AC(...a); const res = c.resume.bind(c); c.resume = () => (window.lumoraIntroLive || testMute || window.lumoraHostHidden || window.lumoraQuitState) ? Promise.resolve() : res(); if (testMute) { try { c.suspend(); } catch (e) { } } audioCtxs.push(c); return c; };
-    Wrapped.prototype = AC.prototype; window[n] = Wrapped;
-  });
-  // v52: loop della musica senza click. Il decoder AAC del browser aggiunge ~10 ms di silenzio all'inizio di ogni brano:
-  // nel giro diventerebbe un buco e uno scatto. I brani (> 15 s) hanno 4096 campioni di pre-roll (la fine del loop) e di
-  // post-roll (il suo inizio), quindi il contenuto è periodico: qui si trova il periodo esatto confrontando una finestra
-  // vicino all'inizio con la zona attesa della fine, e il buffer viene ritagliato a un periodo intero che Unity ripete da sé.
-  const fixedBufs = new WeakMap();
-  const loopFix = (ctx, b) => {
-    try {
-      if (!b || b.duration < 15) return b;
-      if (fixedBufs.has(b)) return fixedBufs.get(b);
-      const n = b.length, rate = b.sampleRate, M = Math.round(4096 * rate / 44100), W = 1024, a = M;
-      const x = b.getChannelData(0), guess = n - 2 * M;
-      let best = -1, bestE = Infinity, en = 0;
-      for (let i = 0; i < W; i++) en += x[a + i] * x[a + i];
-      for (let P = guess - 1800; P <= guess + 600; P++) {
-        if (a + P + W > n) break;
-        let e = 0;
-        for (let i = 0; i < W && e < bestE; i++) { const d = x[a + i] - x[a + P + i]; e += d * d; }
-        if (e < bestE) { bestE = e; best = P; }
-      }
-      if (best < 0 || en < 1e-6 || bestE > en * 0.02) return b;   // non periodico: si lascia com'è
-      const out = ctx.createBuffer(b.numberOfChannels, best, rate);
-      for (let c = 0; c < b.numberOfChannels; c++) out.getChannelData(c).set(b.getChannelData(c).subarray(a, a + best));
-      window.lumoraLoopFixed = (window.lumoraLoopFixed || 0) + 1;
-      fixedBufs.set(b, out);
-      return out;
-    } catch (e) { return b; }
-  };
-  ['AudioContext', 'webkitAudioContext', 'BaseAudioContext'].forEach(n => {
-    const P = window[n] && window[n].prototype; if (!P || !P.decodeAudioData || P.decodeAudioData.__lm) return;
-    const orig = P.decodeAudioData;
-    const fixed = function (data, ok, ko) {
-      const ctx = this;
-      const pr = orig.call(ctx, data, ok ? (buf => ok(loopFix(ctx, buf))) : undefined, ko);
-      return pr && pr.then ? pr.then(buf => loopFix(ctx, buf)) : pr;
-    };
-    fixed.__lm = true; P.decodeAudioData = fixed;
-  });
-  // v167: riverbero sotto terra. Ogni canale di Unity finisce sulla destinazione: qui ne parte anche una copia verso un solo filtro
-  // (convoluzione con una stanza calcolata, niente file). La musica entra intera, gli effetti e gli ambienti meno. Quanto si sente lo
-  // decide il gioco (lumoraRiverbero, 0-1) e cambia piano; a zero il filtro si stacca e non costa niente.
-  if (window.AudioNode && !/[?&]old167=1/.test(location.search)) {
-    const conn = AudioNode.prototype.connect, stanze = [];
-    let voluto = 0;
-    const stanza = ctx => {
-      if (ctx.__lmRev !== undefined) return ctx.__lmRev;
-      ctx.__lmRev = null;
-      if (typeof OfflineAudioContext !== 'undefined' && ctx instanceof OfflineAudioContext) return null;
-      try {
-        // v169: sul telefono la stanza e' a un canale e dura 0,9 s (prima due canali e 1,7 s): stesso timbro, circa un terzo del lavoro
-        const lieve = /Android|Mobi|iPhone|iPad/.test(navigator.userAgent) && !/[?&]old169=1/.test(location.search), CH = lieve ? 1 : 2, RT = 1.7;
-        const sr = ctx.sampleRate, n = Math.round(sr * (lieve ? 0.9 : RT)), ir = ctx.createBuffer(CH, n, sr), pre = Math.round(sr * 0.018);
-        let seme = 1671; const caso = () => { seme = (seme * 1664525 + 1013904223) >>> 0; return seme / 2147483648 - 1; };
-        for (let c = 0; c < CH; c++) {
-          const d = ir.getChannelData(c); let lp = 0;
-          for (let i = pre; i < n; i++) {
-            const t = (i - pre) / sr, k = 0.12 + 0.5 * Math.exp(-t * 3.2);   // la coda si scurisce come nella roccia
-            lp += (caso() - lp) * k; d[i] = lp * Math.exp(-6.9 * t / RT) * Math.min(1, t / 0.012) * (lieve ? Math.min(1, (n - i) / (sr * 0.3)) : 1);
-          }
-          [[0.019, 0.55], [0.031, 0.42], [0.047, 0.34], [0.068, 0.25]].forEach((e, j) => { d[Math.round(sr * (e[0] + (c ? 0.0021 : 0) * (j + 1)))] += e[1] * (j & 1 ? -1 : 1); });
-        }
-        const bus = ctx.createGain(), taglio = ctx.createBiquadFilter(), conv = ctx.createConvolver(), out = ctx.createGain();
-        taglio.type = 'highpass'; taglio.frequency.value = 140; conv.buffer = ir; out.gain.value = 0;
-        if (lieve) { bus.channelCount = 1; bus.channelCountMode = 'explicit'; }
-        conn.call(bus, taglio); conn.call(conv, out); conn.call(out, ctx.destination);
-        const S = { ctx, bus, taglio, conv, out, acceso: false, t: 0 };
-        ctx.__lmRev = S; stanze.push(S); applica(S);
-      } catch (e) { ctx.__lmRev = null; }
-      return ctx.__lmRev;
-    };
-    const applica = S => {
-      try {
-        clearTimeout(S.t);
-        if (voluto > 0.001 && !S.acceso) { conn.call(S.taglio, S.conv); S.acceso = true; }
-        S.out.gain.setTargetAtTime(voluto * 1.7, S.ctx.currentTime, 0.5);   // 1.7: misurato sul gioco vero, la coda resta 12 dB sotto la musica
-        if (voluto <= 0.001 && S.acceso) S.t = setTimeout(() => { if (voluto <= 0.001 && S.acceso) { S.taglio.disconnect(S.conv); S.acceso = false; } }, 5000);
-      } catch (e) { }
-    };
-    const quota = k => k === 'm' ? 1 : k === 'a' ? 0.5 : 0.4;   // musica, letti d'ambiente, effetti
-    window.lumoraRiverbero = q => { voluto = Math.max(0, Math.min(1, +q || 0)); stanze.forEach(applica); };
-    // prove: quanto è chiesto, quanto è arrivato, livello di quello che entra e di quello che esce
-    window.lumoraRevInfo = () => stanze.map(S => {
-      if (!S.a1) { S.a1 = S.ctx.createAnalyser(); S.a2 = S.ctx.createAnalyser(); S.a1.fftSize = S.a2.fftSize = 8192; conn.call(S.bus, S.a1); conn.call(S.out, S.a2); }
-      const r = a => { const b = new Float32Array(a.fftSize); a.getFloatTimeDomainData(b); let s = 0; for (const v of b) s += v * v; return +(20 * Math.log10(Math.sqrt(s / b.length) + 1e-9)).toFixed(1); };
-      return { voluto, ora: +S.out.gain.value.toFixed(3), acceso: S.acceso, entra: r(S.a1), esce: r(S.a2), stato: S.ctx.state };
-    });
-    AudioNode.prototype.connect = function (d, ...a) {
-      const r = conn.call(this, d, ...a);
-      try {
-        if (d instanceof AudioNode && a.length === 0) {
-          if (d === this.context.destination) {
-            const S = stanza(this.context);
-            if (S) { let s = this.__lmS; if (!s) { s = this.__lmS = this.context.createGain(); s.gain.value = quota(this.__lmK); conn.call(s, S.bus); } conn.call(this, s); }
-          } else {
-            let k = this.__lmK;
-            if (this.mediaElement) k = 'm'; else if (this.buffer && this.playbackRate) k = this.buffer.duration > 12 || this.buffer.numberOfChannels > 1 ? 'm' : this.buffer.duration >= 4 && this.loop ? 'a' : 'f';
-            if (k) { d.__lmK = k; if (d.__lmS) d.__lmS.gain.value = quota(k); }
-          }
-        }
-      } catch (e) { }
-      return r;
-    };
-  }
-  // v51: Unity suona la musica (clip compresse) con elementi <audio> creati con new Audio(), fuori dalla pagina: si tengono
-  // da parte per zittirli in background (querySelectorAll('audio') non li trova)
-  const audioEls = [];
-  const muteEl = (el, on) => { try { if (on) { if (!el.__lmMuted) { el.__lmPrev = el.muted; el.muted = true; el.__lmMuted = true; } } else if (el.__lmMuted) { el.muted = !!el.__lmPrev; el.__lmMuted = false; } } catch (e) { } };
-  const eachAudioEl = f => { for (let i = audioEls.length - 1; i >= 0; i--) { const el = audioEls[i].deref ? audioEls[i].deref() : audioEls[i]; if (el) f(el); else audioEls.splice(i, 1); } };
-  if (window.Audio) {
-    const OA = window.Audio;
-    const WA = function (...a) { const el = new OA(...a); audioEls.push(window.WeakRef ? new WeakRef(el) : el); if (window.lumoraHostHidden) muteEl(el, true); return el; };
-    WA.prototype = OA.prototype; window.Audio = WA;
-  }
-  window.lumoraMuteAll = () => eachAudioEl(el => muteEl(el, true));
-  window.lumoraHostHidden = false;
-  let unity = null, hostHidden = false, introLive = false, loopStopped = false;
-  const testShot = /[?&]shot=/.test(location.search) && !/[?&]shot=v64bg/.test(location.search);
-  const touchDevice = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
-  window.lumoraHostPause = (hide, vero) => {
-    hide = !!hide;
-    // v169: con altri giocatori la sola perdita del fuoco (tendina, finestra sopra) non ferma il mondo; il secondo piano vero sì
-    if (hide && !vero && window.lumoraMulti169 && !document.hidden) return;
-    if (window.lumoraQuitState) hide = true;   // v58: dopo "Esci" niente riaccende l'audio (focus, pageshow, ritorno in primo piano)
-    if (hide) { window.lumoraHostHidden = true; audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } }); eachAudioEl(el => muteEl(el, true)); }   // v51: anche se era già nascosta
-    // v162: se la pagina è partita senza fuoco (avviso di Android a tutto schermo) risulta già nascosta ma il gioco va: uscendo si salva lo stesso
-    if (hide === hostHidden && !(hide && unity && !loopStopped && !testShot)) return;
-    hostHidden = hide;
-    if (!hide) window.lumoraHostHidden = false;
-    // v64: in background si ferma anche il ciclo del gioco (nessun fotogramma: tempo, fisica, IA, giorno e notte, crescita,
-    // audio): prima si fermava solo se il sistema sospendeva la pagina; con la tendina, una chiamata o una finestra sopra
-    // la pagina restava visibile e il gioco (nel menu o da morti) andava avanti. Prima la pausa e il salvataggio, poi lo stop.
-    if (!hide) { try { if (unity && unity.Module && unity.Module.resumeMainLoop && loopStopped) { loopStopped = false; unity.Module.resumeMainLoop(); } } catch (e) { } }
-    try { if (unity) unity.SendMessage('LumoraHost', 'OnHostPause', hide ? '1' : '0'); } catch (e) { }
-    if (hide && !testShot) { try { if (unity && unity.Module && unity.Module.pauseMainLoop) { unity.Module.pauseMainLoop(); loopStopped = true; } } catch (e) { } }
-    window.lumoraLoopStopped = loopStopped;
-    // durante l'intro il gioco resta muto: l'audio di Unity riparte solo alla fine del video
-    if (!hide) { eachAudioEl(el => muteEl(el, false)); if (!introLive) audioCtxs.forEach(c => { try { c.resume(); } catch (e) { } }); }
-  };
-  // v162: pausa chiesta dall'app Android nuova: 1 = aspetta, la pagina chiama LumoraApp.salvato162 quando il disco ha confermato
-  // (solo allora l'app ferma la pagina); 0 = niente da aspettare. La scrittura vera parte già dentro il salvataggio del gioco.
-  const sulDisco = poi => { const D = window.lumoraDisco; if (!D) return false; D.scrivi(poi); return true; };
-  window.lumoraPausa162 = () => {
-    lumoraHostPause(true, true);
-    return sulDisco(ok => { try { window.lumoraDisco.copia(); } catch (e) { } try { LumoraApp.salvato162(!!ok); } catch (e) { } }) ? 1 : 0;
-  };
-  document.addEventListener('visibilitychange', () => lumoraHostPause(document.hidden));
-  addEventListener('pagehide', () => {
-    lumoraHostPause(true);
-    // v162: chiudendo la finestra (X dell'app Windows) il browser si spegne subito: un attimo di attesa, perché finisca di scrivere sul disco
-    if (unity && window.lumoraDisco && !window.LumoraApp && !testShot && !window.lumoraQuitState) { const t = performance.now(); while (performance.now() - t < 160) { } }
-  });
-  addEventListener('pageshow', () => { if (!document.hidden) lumoraHostPause(false); });
-  addEventListener('blur', () => { if (touchDevice) lumoraHostPause(true); });   // telefono: tendina, chiamata, finestra sopra
-  addEventListener('focus', () => { if (!document.hidden) lumoraHostPause(false); });
-  const canvas = document.querySelector('#unity-canvas');
-  const load = document.querySelector('#load'), msg = document.querySelector('#msg'), fill = document.querySelector('#bar i');
-  const punta = document.querySelector('#punta'), bar = document.querySelector('#bar'), pct = document.querySelector('#pct'), ver = document.querySelector('#ver');
-  fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j && j.version) ver.textContent = 'v' + j.version; }).catch(() => {});
-  // v118: scintille che salgono dal cristallo e stelle del medaglione che brillano ogni tanto
-  const ttl = document.querySelector('#title');
-  for (let i = 0; i < 7; i++) { const s = document.createElement('i'); s.className = 'cs'; s.style.left = (54.2 + Math.random() * 5) + '%'; s.style.top = '59%'; s.style.animationDelay = (-Math.random() * 3.4).toFixed(2) + 's'; ttl.appendChild(s); }
-  [[679,165,1],[961,165,1],[817,203,1.35],[662,426,.8],[403,369,.6],[719,124,.5],[1190,318,.5],[1299,387,.6]].forEach((p, i) => { const s = document.createElement('i'); s.className = 'st'; s.style.left = (p[0] / 16.41) + '%'; s.style.top = (p[1] / 7.68) + '%'; s.style.width = (4.4 * p[2]) + '%'; s.style.margin = (-2.2 * p[2]) + '% 0 0 ' + (-2.2 * p[2]) + '%'; s.style.animationDelay = (-i * 1.7) + 's'; ttl.appendChild(s); });
-  // scintille sparse sul paesaggio (solo CSS, posizioni casuali)
-  for (let i = 0; i < 10; i++) {
-    const s = document.createElement('i'); s.className = 'spark' + (i % 3 === 0 ? ' g' : '');
-    s.style.left = (4 + Math.random() * 92) + '%'; s.style.top = (35 + Math.random() * 55) + '%';
-    s.style.animationDelay = (Math.random() * 2.8).toFixed(2) + 's'; s.style.animationDuration = (2.2 + Math.random() * 1.8).toFixed(2) + 's';
-    load.appendChild(s);
-  }
-  // v122: lingua della pagina = quella scelta nel gioco (localStorage, scritta dal gioco) o, la prima volta, quella del dispositivo.
-  const TESTI = {
-    it: {"avvio": "Avvio…", "mondo": "Caricamento del mondo…", "dati": "Caricamento dei dati del gioco…", "pronto": "Pronto!", "errore": "Errore: ", "nocar": "non riesco a caricare il gioco.", "chiuso": "Lumora è chiuso", "salvato": "Il gioco è salvato. Puoi chiudere questa scheda.", "riapri": "Riapri", "tips": ["Consiglio: ogni abilità attiva ha 2 incastri per le gemme (pagina Abilità, K).", "Consiglio: le essenze si incastonano posandole su armi e armature; all'altare le togli o ne fondi 3 uguali.", "Consiglio: in fondo ai sotterranei un Custode protegge un oggetto Unico, uno solo per mondo.", "Consiglio: all'incudine puoi smantellare l'equipaggiamento che non usi; le stelle proteggono i preferiti.", "Consiglio: i materiali più rari si trovano più in profondità: ogni grado rende l'equipaggiamento molto più forte.", "Consiglio: i set completi (elmo, corazza, gambali e guanti) danno un bonus in più.", "Consiglio: la bacheca del villaggio propone missioni nuove ogni giorno.", "Consiglio: i boss cambiano attacchi a ogni fase: guarda il preavviso prima del colpo.", "Consiglio: c'è sempre un villaggio a poche centinaia di metri dalla casa di Ilvo.", "Consiglio: le torri di vedetta, i cerchi di pietre e le tane nascondono bauli con bottino del posto.", "Consiglio: liane, corde e catene dei santuari si scalano: tieni premuto Salta per salire.", "Consiglio: il gioco si salva da solo; puoi salvare anche dal menu di pausa."]},
-    en: {"avvio": "Starting…", "mondo": "Loading the world…", "dati": "Loading game data…", "pronto": "Ready!", "errore": "Error: ", "nocar": "the game could not be loaded.", "chiuso": "Lumora is closed", "salvato": "Your game is saved. You can close this tab.", "riapri": "Reopen", "tips": ["Tip: every active skill has 2 gem sockets (Skills page, K).", "Tip: drop essences on weapons and armor to socket them; at the altar you can remove them or fuse 3 of a kind.", "Tip: at the bottom of every dungeon a Keeper guards a Unique item, one per world.", "Tip: at the anvil you can salvage gear you don't use; stars protect your favorites.", "Tip: the rarest materials lie deeper down: each tier makes your gear much stronger.", "Tip: full sets (helmet, chestplate, greaves and gloves) grant an extra bonus.", "Tip: the village notice board offers new quests every day.", "Tip: bosses change their attacks in each phase: watch for the warning before the blow.", "Tip: there is always a village a few hundred meters from Ilvo's house.", "Tip: watchtowers, stone circles and dens hide chests with local loot.", "Tip: you can climb the vines, ropes and chains in shrines: hold Jump to go up.", "Tip: the game saves by itself; you can also save from the pause menu."]},
-    fr: {"avvio": "Démarrage…", "mondo": "Chargement du monde…", "dati": "Chargement des données du jeu…", "pronto": "Prêt\u00a0!", "errore": "Erreur\u00a0: ", "nocar": "impossible de charger le jeu.", "chiuso": "Lumora est fermé", "salvato": "La partie est sauvegardée. Tu peux fermer cet onglet.", "riapri": "Rouvrir", "tips": ["Astuce\u00a0: chaque compétence active a 2 châsses pour les gemmes (page Compétences, K).", "Astuce\u00a0: pose les essences sur tes armes et armures pour les sertir\u00a0; à l'autel, tu peux les retirer ou en fusionner 3 identiques.", "Astuce\u00a0: au fond des donjons, un Gardien protège un objet Unique, un seul par monde.", "Astuce\u00a0: à l'enclume, tu peux démanteler l'équipement inutile\u00a0; les étoiles protègent tes favoris.", "Astuce\u00a0: les matériaux les plus rares sont plus en profondeur\u00a0: chaque grade rend l'équipement bien plus puissant.", "Astuce\u00a0: les ensembles complets (casque, plastron, jambières et gants) donnent un bonus en plus.", "Astuce\u00a0: le tableau d'annonces du village propose de nouvelles quêtes chaque jour.", "Astuce\u00a0: les boss changent d'attaques à chaque phase\u00a0: guette le signal avant le coup.", "Astuce\u00a0: il y a toujours un village à quelques centaines de mètres de la maison d'Ilvo.", "Astuce\u00a0: tours de guet, cercles de pierres et tanières cachent des coffres avec du butin local.", "Astuce\u00a0: lianes, cordes et chaînes des sanctuaires s'escaladent\u00a0: maintiens Saut pour monter.", "Astuce\u00a0: le jeu se sauvegarde tout seul\u00a0; tu peux aussi sauvegarder depuis le menu pause."]},
-    es: {"avvio": "Iniciando…", "mondo": "Cargando el mundo…", "dati": "Cargando los datos del juego…", "pronto": "¡Listo!", "errore": "Error: ", "nocar": "no se puede cargar el juego.", "chiuso": "Lumora está cerrado", "salvato": "La partida está guardada. Puedes cerrar esta pestaña.", "riapri": "Reabrir", "tips": ["Consejo: cada habilidad activa tiene 2 engastes para gemas (página Habilidades, K).", "Consejo: coloca las esencias sobre armas y armaduras para engastarlas; en el altar puedes quitarlas o fundir 3 iguales.", "Consejo: al fondo de las mazmorras, un Guardián protege un objeto Único, uno solo por mundo.", "Consejo: en el yunque puedes desmontar el equipo que no uses; las estrellas protegen tus favoritos.", "Consejo: los materiales más raros están a más profundidad: cada grado hace el equipo mucho más fuerte.", "Consejo: los conjuntos completos (yelmo, coraza, grebas y guantes) dan una bonificación extra.", "Consejo: el tablón de la aldea ofrece misiones nuevas cada día.", "Consejo: los jefes cambian de ataques en cada fase: fíjate en el aviso antes del golpe.", "Consejo: siempre hay una aldea a pocos cientos de metros de la casa de Ilvo.", "Consejo: las torres de vigía, los círculos de piedras y las guaridas esconden cofres con botín del lugar.", "Consejo: las lianas, cuerdas y cadenas de los santuarios se pueden trepar: mantén pulsado Saltar para subir.", "Consejo: el juego se guarda solo; también puedes guardar desde el menú de pausa."]}
-  };
-  let X = TESTI.it;
-  const CODICI = ['it', 'en', 'fr', 'es'];
-  window.lumoraLingua = c => {
-    if (!TESTI[c]) return;
-    const prima = X; X = TESTI[c]; document.documentElement.lang = c;
-    document.querySelector('#clT').textContent = X.chiuso; document.querySelector('#clS').textContent = X.salvato; document.querySelector('#reopen').textContent = X.riapri;
-    for (const k of ['avvio', 'mondo', 'dati', 'pronto']) if (msg.textContent === prima[k]) msg.textContent = X[k];
-    const n = prima.tips.indexOf(tipEl.textContent); if (n >= 0) tipEl.textContent = X.tips[n];
-    try { if (window.LumoraApp && LumoraApp.lingua) LumoraApp.lingua(c); } catch (e) { }   // app Android: schermate di aggiornamento
-  };
-  const tipEl = document.querySelector('#tip'); let tipI = Math.floor(Math.random() * X.tips.length);
-  {
-    let c = 'it';
-    if (!/[?&]old122=1/.test(location.search)) {
-      const u = /[?&]lang=(it|en|fr|es)/.exec(location.search); let n = NaN; try { n = parseInt(localStorage.getItem('lumora_lingua'), 10); } catch (e) { }
-      c = u ? u[1] : n >= 0 && n < 4 ? CODICI[n] : /[?&]shot=/.test(location.search) ? 'it' : (CODICI.includes((navigator.language || 'it').slice(0, 2).toLowerCase()) ? navigator.language.slice(0, 2).toLowerCase() : 'it');
-    }
-    lumoraLingua(c);
-  }
-  const nextTip = () => { tipEl.style.opacity = 0; setTimeout(() => { tipEl.textContent = X.tips[tipI++ % X.tips.length]; tipEl.style.opacity = 1; }, 400); };
-  nextTip(); const tipT = setInterval(nextTip, 5500);
-  // avanzamento credibile: segue quello reale (download) e, quando manca (compilazione del wasm, avvio), avanza piano da solo
-  let real = 0, shown = 0, done = false, readyAt = 0;
-  // v44: intro tolta (richiesta di Gab): niente video all'avvio, la schermata di caricamento porta dritta al menu.
-  const whenIntroSettled = f => f();
-  window.lumoraReplayIntro = () => { };
-  window.lumoraQuitting = () => { };
-  // v58: "Esci". 1) audio spento subito e per sempre: resume bloccato, AudioContext sospesi, elementi <audio> (anche quelli
-  // fuori dalla pagina creati da Unity) zittiti e fermati; 2) 0,8 s per finire il salvataggio su IndexedDB; 3) AudioContext
-  // chiusi; 4) app Android: chiusura vera (l'app distrugge la WebView e termina); browser: Unity si ferma e resta la
-  // schermata "Lumora è chiuso" con "Riapri".
-  window.lumoraQuitState = '';
-  const hardMute = () => {
-    audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } });
-    eachAudioEl(el => { muteEl(el, true); try { el.pause(); } catch (e) { } });
-    document.querySelectorAll('video,audio').forEach(v => { try { v.muted = true; v.pause(); } catch (e) { } });
-  };
-  window.lumoraAudioState = () => audioCtxs.map(c => c.state).join(',') + '|el:' + (() => { let n = 0, on = 0; eachAudioEl(el => { n++; if (!el.paused && !el.muted) on++; }); return on + '/' + n; })();
-  window.lumoraQuit = () => {
-    if (window.lumoraQuitState) return;
-    window.lumoraQuitState = 'stopping'; window.lumoraHostHidden = true;
-    hardMute();
-    const muteT = setInterval(hardMute, 100);   // se Unity prova a far partire un suono nel frattempo
-    const app = window.LumoraApp && (LumoraApp.exit || LumoraApp.quit);
-    // v162: si esce quando il disco ha confermato (almeno 0,8 s come prima, al massimo 5)
-    let uscito = false, confermato = !sulDisco(() => { confermato = true; }); const t0 = performance.now();
-    const attendi = setInterval(() => {
-      const t = performance.now() - t0; if (uscito || t < 800 || (!confermato && t < 5000)) return; uscito = true; clearInterval(attendi);
-      try { if (window.lumoraDisco) window.lumoraDisco.copia(); } catch (e) { }
-      audioCtxs.forEach(c => { try { c.close(); } catch (e) { } });
-      window.lumoraQuitState = 'closed';
-      console.log('LUMORA58 QUIT audio=' + window.lumoraAudioState() + ' app=' + !!app);
-      if (app) { try { if (LumoraApp.exit) LumoraApp.exit(); else LumoraApp.quit(); } catch (e) { } return; }
-      const fin = () => { clearInterval(muteT); hardMute(); document.querySelector('#closed').classList.add('on'); canvas.style.display = 'none'; console.log('LUMORA58 CHIUSO audio=' + window.lumoraAudioState()); };
-      try { if (unity && unity.Quit) unity.Quit().then(fin, fin); else fin(); } catch (e) { fin(); }
-    }, 50);
-  };
-  document.querySelector('#reopen').addEventListener('click', () => location.reload());
-  const show = () => { fill.style.width = punta.style.left = (shown * 100).toFixed(1) + '%'; pct.textContent = Math.floor(shown * 100) + '%'; };
-  const creep = setInterval(() => {
-    if (done) return;
-    const cap = real < 0.9 ? Math.min(0.88, real + 0.1) : 0.985;
-    if (shown < cap) shown += Math.max(0.0015, (cap - shown) * (real < 0.9 ? 0.06 : 0.025));
-    if (real >= 0.9) { bar.classList.add('busy'); msg.textContent = shown < 0.94 ? X.mondo : X.avvio; }
-    else msg.textContent = real > 0.02 ? X.dati : X.avvio;
-    show();
-  }, 100);
-  const config = {
-    arguments: [],
-    dataUrl: 'Build/_WebGLBuild.data.unityweb',
-    frameworkUrl: 'Build/_WebGLBuild.framework.js.unityweb',
-    codeUrl: 'Build/_WebGLBuild.wasm.unityweb',
-    streamingAssetsUrl: 'StreamingAssets',
-    companyName: 'DefaultCompany', productName: 'Lumora', productVersion: '1.0',
-    autoSyncPersistentDataPath: true,
-    showBanner: (m, type) => { if (type === 'error') { msg.textContent = m; load.classList.remove('out'); load.style.display = 'flex'; } },
-  };
-  // v159: il file dati grande arriva diviso in pezzi (più piccoli del limite del sito che li ospita): qui si rimettono in fila mentre si
-  // caricano, senza tenerne due copie in memoria. L'elenco lo scrive lo script di pubblicazione; se è vuoto (prove) si usa il file intero.
-  const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9488649]];
-  if (PEZZI.length) {
-    const vera = window.fetch.bind(window), pausa = ms => new Promise(ok => setTimeout(ok, ms));
-    window.fetch = (u, o) => {
-      if (u !== config.dataUrl) return vera(u, o);
-      let i = 0, dati = 0, lettore = null, prove = 0;   // pezzo, byte già consegnati di questo pezzo
-      const apri = async () => {
-        const r = await vera(PEZZI[i][0], { cache: 'no-store' }); if (!r.ok || !r.body) throw new Error('HTTP ' + r.status + ' ' + PEZZI[i][0]);
-        lettore = r.body.getReader(); let salta = dati;
-        while (salta > 0) { const q = await lettore.read(); if (q.done) throw new Error('pezzo corto'); if (q.value.length > salta) { const c = q.value.subarray(salta); salta = 0; return c; } salta -= q.value.length; }
-        return null;
-      };
-      const flusso = new ReadableStream({
-        async pull(c) {
-          for (;;) {
-            if (i >= PEZZI.length) { c.close(); return; }
-            try {
-              let b = null; if (!lettore) b = await apri();
-              if (!b) { const q = await lettore.read(); if (q.done) { if (dati !== PEZZI[i][1]) throw new Error('pezzo ' + i + ': ' + dati + ' byte su ' + PEZZI[i][1]); i++; dati = 0; lettore = null; prove = 0; continue; } b = q.value; }
-              if (dati + b.length > PEZZI[i][1]) throw new Error('pezzo ' + i + ' troppo lungo');
-              dati += b.length; c.enqueue(b); return;
-            } catch (e) {
-              try { if (lettore) lettore.cancel().catch(() => { }); } catch (x) { } lettore = null;
-              if (++prove > 4) { done = true; bar.classList.remove('busy'); msg.textContent = X.errore + X.nocar; console.error('dati: ' + e); c.error(e); return; }
-              await pausa(400 * prove);
-            }
-          }
-        }
-      });
-      return Promise.resolve(new Response(flusso, { status: 200, headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(PEZZI.reduce((a, p) => a + p[1], 0)) } }));
-    };
-  }
-  const s = document.createElement('script');
-  s.src = 'Build/_WebGLBuild.loader.js';
-  s.onload = () => {
-    createUnityInstance(canvas, config, p => { real = Math.max(real, p); shown = Math.max(shown, Math.min(0.9, p) * 0.95); show(); })
-      .then(inst => {
-        unity = inst; window.unityInstance = inst;
-        if (document.hidden) { hostHidden = false; lumoraHostPause(true); }
-        done = true; readyAt = performance.now(); shown = 1; show(); msg.textContent = X.pronto; bar.classList.remove('busy');
-        if (introLive) audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } });
-        try { if (window.LumoraApp && LumoraApp.ready) LumoraApp.ready(); } catch (e) { }   // app Android: avvio riuscito
-        // il menu del gioco è già disegnato sotto: dissolvenza, senza schermi neri o grigi in mezzo
-        whenIntroSettled(() => setTimeout(() => { load.classList.add('out'); clearInterval(tipT); clearInterval(creep); setTimeout(() => { load.style.display = 'none'; }, 900); }, 450));
-      })
-      .catch(e => { done = true; bar.classList.remove('busy'); msg.textContent = X.errore + e; });
-  };
-  s.onerror = () => { done = true; msg.textContent = X.errore + X.nocar; };
-  document.body.appendChild(s);
+const audioCtxs = window.lumoraAudioCtxs = [];
+['AudioContext', 'webkitAudioContext'].forEach(n => {
+const AC = window[n]; if (!AC) return;
+const testMute = /[?&]mute=1/.test(location.search); window.lumoraTestMute = testMute;
+const Wrapped = function (...a) { const c = new AC(...a); const res = c.resume.bind(c); c.resume = () => (window.lumoraIntroLive || testMute || window.lumoraHostHidden || window.lumoraQuitState) ? Promise.resolve() : res(); if (testMute) { try { c.suspend(); } catch (e) { } } audioCtxs.push(c); return c; };
+Wrapped.prototype = AC.prototype; window[n] = Wrapped;
+});
+const fixedBufs = new WeakMap();
+const loopFix = (ctx, b) => {
+try {
+if (!b || b.duration < 15) return b;
+if (fixedBufs.has(b)) return fixedBufs.get(b);
+const n = b.length, rate = b.sampleRate, M = Math.round(4096 * rate / 44100), W = 1024, a = M;
+const x = b.getChannelData(0), guess = n - 2 * M;
+let best = -1, bestE = Infinity, en = 0;
+for (let i = 0; i < W; i++) en += x[a + i] * x[a + i];
+for (let P = guess - 1800; P <= guess + 600; P++) {
+if (a + P + W > n) break;
+let e = 0;
+for (let i = 0; i < W && e < bestE; i++) { const d = x[a + i] - x[a + P + i]; e += d * d; }
+if (e < bestE) { bestE = e; best = P; }
+}
+if (best < 0 || en < 1e-6 || bestE > en * 0.02) return b;
+const out = ctx.createBuffer(b.numberOfChannels, best, rate);
+for (let c = 0; c < b.numberOfChannels; c++) out.getChannelData(c).set(b.getChannelData(c).subarray(a, a + best));
+window.lumoraLoopFixed = (window.lumoraLoopFixed || 0) + 1;
+fixedBufs.set(b, out);
+return out;
+} catch (e) { return b; }
+};
+['AudioContext', 'webkitAudioContext', 'BaseAudioContext'].forEach(n => {
+const P = window[n] && window[n].prototype; if (!P || !P.decodeAudioData || P.decodeAudioData.__lm) return;
+const orig = P.decodeAudioData;
+const fixed = function (data, ok, ko) {
+const ctx = this;
+const pr = orig.call(ctx, data, ok ? (buf => ok(loopFix(ctx, buf))) : undefined, ko);
+return pr && pr.then ? pr.then(buf => loopFix(ctx, buf)) : pr;
+};
+fixed.__lm = true; P.decodeAudioData = fixed;
+});
+if (window.AudioNode && !/[?&]old167=1/.test(location.search)) {
+const conn = AudioNode.prototype.connect, stanze = [];
+let voluto = 0;
+const stanza = ctx => {
+if (ctx.__lmRev !== undefined) return ctx.__lmRev;
+ctx.__lmRev = null;
+if (typeof OfflineAudioContext !== 'undefined' && ctx instanceof OfflineAudioContext) return null;
+try {
+const lieve = /Android|Mobi|iPhone|iPad/.test(navigator.userAgent) && !/[?&]old169=1/.test(location.search), CH = lieve ? 1 : 2, RT = 1.7;
+const sr = ctx.sampleRate, n = Math.round(sr * (lieve ? 0.9 : RT)), ir = ctx.createBuffer(CH, n, sr), pre = Math.round(sr * 0.018);
+let seme = 1671; const caso = () => { seme = (seme * 1664525 + 1013904223) >>> 0; return seme / 2147483648 - 1; };
+for (let c = 0; c < CH; c++) {
+const d = ir.getChannelData(c); let lp = 0;
+for (let i = pre; i < n; i++) {
+const t = (i - pre) / sr, k = 0.12 + 0.5 * Math.exp(-t * 3.2);
+lp += (caso() - lp) * k; d[i] = lp * Math.exp(-6.9 * t / RT) * Math.min(1, t / 0.012) * (lieve ? Math.min(1, (n - i) / (sr * 0.3)) : 1);
+}
+[[0.019, 0.55], [0.031, 0.42], [0.047, 0.34], [0.068, 0.25]].forEach((e, j) => { d[Math.round(sr * (e[0] + (c ? 0.0021 : 0) * (j + 1)))] += e[1] * (j & 1 ? -1 : 1); });
+}
+const bus = ctx.createGain(), taglio = ctx.createBiquadFilter(), conv = ctx.createConvolver(), out = ctx.createGain();
+taglio.type = 'highpass'; taglio.frequency.value = 140; conv.buffer = ir; out.gain.value = 0;
+if (lieve) { bus.channelCount = 1; bus.channelCountMode = 'explicit'; }
+conn.call(bus, taglio); conn.call(conv, out); conn.call(out, ctx.destination);
+const S = { ctx, bus, taglio, conv, out, acceso: false, t: 0 };
+ctx.__lmRev = S; stanze.push(S); applica(S);
+} catch (e) { ctx.__lmRev = null; }
+return ctx.__lmRev;
+};
+const applica = S => {
+try {
+clearTimeout(S.t);
+if (voluto > 0.001 && !S.acceso) { conn.call(S.taglio, S.conv); S.acceso = true; }
+S.out.gain.setTargetAtTime(voluto * 1.7, S.ctx.currentTime, 0.5);
+if (voluto <= 0.001 && S.acceso) S.t = setTimeout(() => { if (voluto <= 0.001 && S.acceso) { S.taglio.disconnect(S.conv); S.acceso = false; } }, 5000);
+} catch (e) { }
+};
+const quota = k => k === 'm' ? 1 : k === 'a' ? 0.5 : 0.4;
+window.lumoraRiverbero = q => { voluto = Math.max(0, Math.min(1, +q || 0)); stanze.forEach(applica); };
+window.lumoraRevInfo = () => stanze.map(S => {
+if (!S.a1) { S.a1 = S.ctx.createAnalyser(); S.a2 = S.ctx.createAnalyser(); S.a1.fftSize = S.a2.fftSize = 8192; conn.call(S.bus, S.a1); conn.call(S.out, S.a2); }
+const r = a => { const b = new Float32Array(a.fftSize); a.getFloatTimeDomainData(b); let s = 0; for (const v of b) s += v * v; return +(20 * Math.log10(Math.sqrt(s / b.length) + 1e-9)).toFixed(1); };
+return { voluto, ora: +S.out.gain.value.toFixed(3), acceso: S.acceso, entra: r(S.a1), esce: r(S.a2), stato: S.ctx.state };
+});
+let voluta = null; const giri = {}, taglio = {}, filtrate = new WeakMap(), canali = new WeakMap(); window.lumoraOvFatti = 0;
+window.lumoraOvatta = (hz, k) => { voluta = hz ? { hz, k } : null; };
+window.lumoraOvattaCambia = (k, hz) => { taglio[k] = hz; const f = giri[k]; if (f) f.frequency.setTargetAtTime(Math.min(hz, f.context.sampleRate * 0.45), f.context.currentTime, 0.15); };
+const ovatta = (src, d) => {
+let f = filtrate.get(src);
+if (!f) {
+let q = voluta; const c = canali.get(d);
+if (q) { if (q.hz > 0) canali.set(d, { buffer: src.buffer, k: q.k, hz: q.hz }); else { canali.delete(d); return undefined; } }
+else if (c && c.buffer === src.buffer) q = { hz: c.k > 0 ? taglio[c.k] : c.hz, k: c.k }; else { if (c) canali.delete(d); return undefined; }
+f = src.context.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = -3; f.frequency.value = Math.min(q.hz, src.context.sampleRate * 0.45); filtrate.set(src, f); window.lumoraOvFatti++;
+if (q.k > 0) { giri[q.k] = f; taglio[q.k] = q.hz; } const g = f, k = q.k;
+src.addEventListener('ended', () => { g.disconnect(); if (giri[k] === g) delete giri[k]; });
+}
+f.disconnect(); conn.call(f, d); return conn.call(src, f);
+};
+const spie = []; let mTot = 0, mAlti = 0; const misura = /[?&]misura177=1/.test(location.search);
+const spia = nodo => { const c = nodo.context; let S = spie.find(x => x.c === c); if (!S) { const a = c.createAnalyser(), h = c.createBiquadFilter(), b = c.createAnalyser(); a.fftSize = b.fftSize = 2048; h.type = 'highpass'; h.frequency.value = 2000; conn.call(h, b); S = { c, a, h, b }; spie.push(S); const v = new Float32Array(2048), rms = n => { n.getFloatTimeDomainData(v); let s = 0; for (const x of v) s += x * x; return Math.sqrt(s / 2048); }; setInterval(() => { mTot = Math.max(mTot, rms(a)); mAlti = Math.max(mAlti, rms(b)); }, 15); } conn.call(nodo, S.a); conn.call(nodo, S.h); };
+window.lumoraMisura177 = q => { if (q === 0) { mTot = mAlti = 0; return 0; } return 20 * Math.log10((q === 1 ? mTot : mAlti) + 1e-10); };
+AudioNode.prototype.connect = function (d, ...a) {
+let r; if (this instanceof AudioBufferSourceNode && this.buffer && d instanceof AudioNode && a.length === 0) r = ovatta(this, d); if (r === undefined) r = conn.call(this, d, ...a);
+if (misura && d === this.context.destination) spia(this);
+try {
+if (d instanceof AudioNode && a.length === 0) {
+if (d === this.context.destination) {
+const S = stanza(this.context);
+if (S) { let s = this.__lmS; if (!s) { s = this.__lmS = this.context.createGain(); s.gain.value = quota(this.__lmK); conn.call(s, S.bus); } conn.call(this, s); }
+} else {
+let k = this.__lmK;
+if (this.mediaElement) k = 'm'; else if (this.buffer && this.playbackRate) k = this.buffer.duration > 12 || this.buffer.numberOfChannels > 1 ? 'm' : this.buffer.duration >= 4 && this.loop ? 'a' : 'f';
+if (k) { d.__lmK = k; if (d.__lmS) d.__lmS.gain.value = quota(k); }
+}
+}
+} catch (e) { }
+return r;
+};
+}
+const audioEls = [];
+const muteEl = (el, on) => { try { if (on) { if (!el.__lmMuted) { el.__lmPrev = el.muted; el.muted = true; el.__lmMuted = true; } } else if (el.__lmMuted) { el.muted = !!el.__lmPrev; el.__lmMuted = false; } } catch (e) { } };
+const eachAudioEl = f => { for (let i = audioEls.length - 1; i >= 0; i--) { const el = audioEls[i].deref ? audioEls[i].deref() : audioEls[i]; if (el) f(el); else audioEls.splice(i, 1); } };
+if (window.Audio) {
+const OA = window.Audio;
+const WA = function (...a) { const el = new OA(...a); audioEls.push(window.WeakRef ? new WeakRef(el) : el); if (window.lumoraHostHidden) muteEl(el, true); return el; };
+WA.prototype = OA.prototype; window.Audio = WA;
+}
+window.lumoraMuteAll = () => eachAudioEl(el => muteEl(el, true));
+window.lumoraHostHidden = false;
+let unity = null, hostHidden = false, introLive = false, loopStopped = false;
+const testShot = /[?&]shot=/.test(location.search) && !/[?&]shot=v64bg/.test(location.search);
+const touchDevice = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+window.lumoraHostPause = (hide, vero) => {
+hide = !!hide;
+if (hide && !vero && window.lumoraMulti169 && !document.hidden) return;
+if (window.lumoraQuitState) hide = true;
+if (hide) { window.lumoraHostHidden = true; audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } }); eachAudioEl(el => muteEl(el, true)); }
+if (hide === hostHidden && !(hide && unity && !loopStopped && !testShot)) return;
+hostHidden = hide;
+if (!hide) window.lumoraHostHidden = false;
+if (!hide) { try { if (unity && unity.Module && unity.Module.resumeMainLoop && loopStopped) { loopStopped = false; unity.Module.resumeMainLoop(); } } catch (e) { } }
+try { if (unity) unity.SendMessage('LumoraHost', 'OnHostPause', hide ? '1' : '0'); } catch (e) { }
+if (hide && !testShot) { try { if (unity && unity.Module && unity.Module.pauseMainLoop) { unity.Module.pauseMainLoop(); loopStopped = true; } } catch (e) { } }
+window.lumoraLoopStopped = loopStopped;
+if (!hide) { eachAudioEl(el => muteEl(el, false)); if (!introLive) audioCtxs.forEach(c => { try { c.resume(); } catch (e) { } }); }
+};
+const sulDisco = poi => { const D = window.lumoraDisco; if (!D) return false; D.scrivi(poi); return true; };
+window.lumoraPausa162 = () => {
+lumoraHostPause(true, true);
+return sulDisco(ok => { try { window.lumoraDisco.copia(); } catch (e) { } try { LumoraApp.salvato162(!!ok); } catch (e) { } }) ? 1 : 0;
+};
+document.addEventListener('visibilitychange', () => lumoraHostPause(document.hidden));
+addEventListener('pagehide', () => {
+lumoraHostPause(true);
+if (unity && window.lumoraDisco && !window.LumoraApp && !testShot && !window.lumoraQuitState) { const t = performance.now(); while (performance.now() - t < 160) { } }
+});
+addEventListener('pageshow', () => { if (!document.hidden) lumoraHostPause(false); });
+addEventListener('blur', () => { if (touchDevice) lumoraHostPause(true); });
+addEventListener('focus', () => { if (!document.hidden) lumoraHostPause(false); });
+const canvas = document.querySelector('#unity-canvas');
+const load = document.querySelector('#load'), msg = document.querySelector('#msg'), fill = document.querySelector('#bar i');
+const punta = document.querySelector('#punta'), bar = document.querySelector('#bar'), pct = document.querySelector('#pct'), ver = document.querySelector('#ver');
+fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j && j.version) ver.textContent = 'v' + j.version; }).catch(() => {});
+const ttl = document.querySelector('#title');
+for (let i = 0; i < 7; i++) { const s = document.createElement('i'); s.className = 'cs'; s.style.left = (54.2 + Math.random() * 5) + '%'; s.style.top = '59%'; s.style.animationDelay = (-Math.random() * 3.4).toFixed(2) + 's'; ttl.appendChild(s); }
+[[679,165,1],[961,165,1],[817,203,1.35],[662,426,.8],[403,369,.6],[719,124,.5],[1190,318,.5],[1299,387,.6]].forEach((p, i) => { const s = document.createElement('i'); s.className = 'st'; s.style.left = (p[0] / 16.41) + '%'; s.style.top = (p[1] / 7.68) + '%'; s.style.width = (4.4 * p[2]) + '%'; s.style.margin = (-2.2 * p[2]) + '% 0 0 ' + (-2.2 * p[2]) + '%'; s.style.animationDelay = (-i * 1.7) + 's'; ttl.appendChild(s); });
+for (let i = 0; i < 10; i++) {
+const s = document.createElement('i'); s.className = 'spark' + (i % 3 === 0 ? ' g' : '');
+s.style.left = (4 + Math.random() * 92) + '%'; s.style.top = (35 + Math.random() * 55) + '%';
+s.style.animationDelay = (Math.random() * 2.8).toFixed(2) + 's'; s.style.animationDuration = (2.2 + Math.random() * 1.8).toFixed(2) + 's';
+load.appendChild(s);
+}
+const TESTI = {
+it: {"avvio": "Avvio…", "mondo": "Caricamento del mondo…", "dati": "Caricamento dei dati del gioco…", "pronto": "Pronto!", "errore": "Errore: ", "nocar": "non riesco a caricare il gioco.", "chiuso": "Lumora è chiuso", "salvato": "Il gioco è salvato. Puoi chiudere questa scheda.", "riapri": "Riapri", "tips": ["Consiglio: ogni abilità attiva ha 2 incastri per le gemme (pagina Abilità, K).", "Consiglio: le essenze si incastonano posandole su armi e armature; all'altare le togli o ne fondi 3 uguali.", "Consiglio: in fondo ai sotterranei un Custode protegge un oggetto Unico, uno solo per mondo.", "Consiglio: all'incudine puoi smantellare l'equipaggiamento che non usi; le stelle proteggono i preferiti.", "Consiglio: i materiali più rari si trovano più in profondità: ogni grado rende l'equipaggiamento molto più forte.", "Consiglio: i set completi (elmo, corazza, gambali e guanti) danno un bonus in più.", "Consiglio: la bacheca del villaggio propone missioni nuove ogni giorno.", "Consiglio: i boss cambiano attacchi a ogni fase: guarda il preavviso prima del colpo.", "Consiglio: c'è sempre un villaggio a poche centinaia di metri dalla casa di Ilvo.", "Consiglio: le torri di vedetta, i cerchi di pietre e le tane nascondono bauli con bottino del posto.", "Consiglio: liane, corde e catene dei santuari si scalano: tieni premuto Salta per salire.", "Consiglio: il gioco si salva da solo; puoi salvare anche dal menu di pausa."]},
+en: {"avvio": "Starting…", "mondo": "Loading the world…", "dati": "Loading game data…", "pronto": "Ready!", "errore": "Error: ", "nocar": "the game could not be loaded.", "chiuso": "Lumora is closed", "salvato": "Your game is saved. You can close this tab.", "riapri": "Reopen", "tips": ["Tip: every active skill has 2 gem sockets (Skills page, K).", "Tip: drop essences on weapons and armor to socket them; at the altar you can remove them or fuse 3 of a kind.", "Tip: at the bottom of every dungeon a Keeper guards a Unique item, one per world.", "Tip: at the anvil you can salvage gear you don't use; stars protect your favorites.", "Tip: the rarest materials lie deeper down: each tier makes your gear much stronger.", "Tip: full sets (helmet, chestplate, greaves and gloves) grant an extra bonus.", "Tip: the village notice board offers new quests every day.", "Tip: bosses change their attacks in each phase: watch for the warning before the blow.", "Tip: there is always a village a few hundred meters from Ilvo's house.", "Tip: watchtowers, stone circles and dens hide chests with local loot.", "Tip: you can climb the vines, ropes and chains in shrines: hold Jump to go up.", "Tip: the game saves by itself; you can also save from the pause menu."]},
+fr: {"avvio": "Démarrage…", "mondo": "Chargement du monde…", "dati": "Chargement des données du jeu…", "pronto": "Prêt\u00a0!", "errore": "Erreur\u00a0: ", "nocar": "impossible de charger le jeu.", "chiuso": "Lumora est fermé", "salvato": "La partie est sauvegardée. Tu peux fermer cet onglet.", "riapri": "Rouvrir", "tips": ["Astuce\u00a0: chaque compétence active a 2 châsses pour les gemmes (page Compétences, K).", "Astuce\u00a0: pose les essences sur tes armes et armures pour les sertir\u00a0; à l'autel, tu peux les retirer ou en fusionner 3 identiques.", "Astuce\u00a0: au fond des donjons, un Gardien protège un objet Unique, un seul par monde.", "Astuce\u00a0: à l'enclume, tu peux démanteler l'équipement inutile\u00a0; les étoiles protègent tes favoris.", "Astuce\u00a0: les matériaux les plus rares sont plus en profondeur\u00a0: chaque grade rend l'équipement bien plus puissant.", "Astuce\u00a0: les ensembles complets (casque, plastron, jambières et gants) donnent un bonus en plus.", "Astuce\u00a0: le tableau d'annonces du village propose de nouvelles quêtes chaque jour.", "Astuce\u00a0: les boss changent d'attaques à chaque phase\u00a0: guette le signal avant le coup.", "Astuce\u00a0: il y a toujours un village à quelques centaines de mètres de la maison d'Ilvo.", "Astuce\u00a0: tours de guet, cercles de pierres et tanières cachent des coffres avec du butin local.", "Astuce\u00a0: lianes, cordes et chaînes des sanctuaires s'escaladent\u00a0: maintiens Saut pour monter.", "Astuce\u00a0: le jeu se sauvegarde tout seul\u00a0; tu peux aussi sauvegarder depuis le menu pause."]},
+es: {"avvio": "Iniciando…", "mondo": "Cargando el mundo…", "dati": "Cargando los datos del juego…", "pronto": "¡Listo!", "errore": "Error: ", "nocar": "no se puede cargar el juego.", "chiuso": "Lumora está cerrado", "salvato": "La partida está guardada. Puedes cerrar esta pestaña.", "riapri": "Reabrir", "tips": ["Consejo: cada habilidad activa tiene 2 engastes para gemas (página Habilidades, K).", "Consejo: coloca las esencias sobre armas y armaduras para engastarlas; en el altar puedes quitarlas o fundir 3 iguales.", "Consejo: al fondo de las mazmorras, un Guardián protege un objeto Único, uno solo por mundo.", "Consejo: en el yunque puedes desmontar el equipo que no uses; las estrellas protegen tus favoritos.", "Consejo: los materiales más raros están a más profundidad: cada grado hace el equipo mucho más fuerte.", "Consejo: los conjuntos completos (yelmo, coraza, grebas y guantes) dan una bonificación extra.", "Consejo: el tablón de la aldea ofrece misiones nuevas cada día.", "Consejo: los jefes cambian de ataques en cada fase: fíjate en el aviso antes del golpe.", "Consejo: siempre hay una aldea a pocos cientos de metros de la casa de Ilvo.", "Consejo: las torres de vigía, los círculos de piedras y las guaridas esconden cofres con botín del lugar.", "Consejo: las lianas, cuerdas y cadenas de los santuarios se pueden trepar: mantén pulsado Saltar para subir.", "Consejo: el juego se guarda solo; también puedes guardar desde el menú de pausa."]}
+};
+let X = TESTI.it;
+const CODICI = ['it', 'en', 'fr', 'es'];
+window.lumoraLingua = c => {
+if (!TESTI[c]) return;
+const prima = X; X = TESTI[c]; document.documentElement.lang = c;
+document.querySelector('#clT').textContent = X.chiuso; document.querySelector('#clS').textContent = X.salvato; document.querySelector('#reopen').textContent = X.riapri;
+for (const k of ['avvio', 'mondo', 'dati', 'pronto']) if (msg.textContent === prima[k]) msg.textContent = X[k];
+const n = prima.tips.indexOf(tipEl.textContent); if (n >= 0) tipEl.textContent = X.tips[n];
+try { if (window.LumoraApp && LumoraApp.lingua) LumoraApp.lingua(c); } catch (e) { }
+};
+const tipEl = document.querySelector('#tip'); let tipI = Math.floor(Math.random() * X.tips.length);
+{
+let c = 'it';
+if (!/[?&]old122=1/.test(location.search)) {
+const u = /[?&]lang=(it|en|fr|es)/.exec(location.search); let n = NaN; try { n = parseInt(localStorage.getItem('lumora_lingua'), 10); } catch (e) { }
+c = u ? u[1] : n >= 0 && n < 4 ? CODICI[n] : /[?&]shot=/.test(location.search) ? 'it' : (CODICI.includes((navigator.language || 'it').slice(0, 2).toLowerCase()) ? navigator.language.slice(0, 2).toLowerCase() : 'it');
+}
+lumoraLingua(c);
+}
+const nextTip = () => { tipEl.style.opacity = 0; setTimeout(() => { tipEl.textContent = X.tips[tipI++ % X.tips.length]; tipEl.style.opacity = 1; }, 400); };
+nextTip(); const tipT = setInterval(nextTip, 5500);
+let real = 0, shown = 0, done = false, readyAt = 0;
+const whenIntroSettled = f => f();
+window.lumoraReplayIntro = () => { };
+window.lumoraQuitting = () => { };
+window.lumoraQuitState = '';
+const hardMute = () => {
+audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } });
+eachAudioEl(el => { muteEl(el, true); try { el.pause(); } catch (e) { } });
+document.querySelectorAll('video,audio').forEach(v => { try { v.muted = true; v.pause(); } catch (e) { } });
+};
+window.lumoraAudioState = () => audioCtxs.map(c => c.state).join(',') + '|el:' + (() => { let n = 0, on = 0; eachAudioEl(el => { n++; if (!el.paused && !el.muted) on++; }); return on + '/' + n; })();
+window.lumoraQuit = () => {
+if (window.lumoraQuitState) return;
+window.lumoraQuitState = 'stopping'; window.lumoraHostHidden = true;
+hardMute();
+const muteT = setInterval(hardMute, 100);
+const app = window.LumoraApp && (LumoraApp.exit || LumoraApp.quit);
+let uscito = false, confermato = !sulDisco(() => { confermato = true; }); const t0 = performance.now();
+const attendi = setInterval(() => {
+const t = performance.now() - t0; if (uscito || t < 800 || (!confermato && t < 5000)) return; uscito = true; clearInterval(attendi);
+try { if (window.lumoraDisco) window.lumoraDisco.copia(); } catch (e) { }
+audioCtxs.forEach(c => { try { c.close(); } catch (e) { } });
+window.lumoraQuitState = 'closed';
+console.log('LUMORA58 QUIT audio=' + window.lumoraAudioState() + ' app=' + !!app);
+if (app) { try { if (LumoraApp.exit) LumoraApp.exit(); else LumoraApp.quit(); } catch (e) { } return; }
+const fin = () => { clearInterval(muteT); hardMute(); document.querySelector('#closed').classList.add('on'); canvas.style.display = 'none'; console.log('LUMORA58 CHIUSO audio=' + window.lumoraAudioState()); };
+try { if (unity && unity.Quit) unity.Quit().then(fin, fin); else fin(); } catch (e) { fin(); }
+}, 50);
+};
+document.querySelector('#reopen').addEventListener('click', () => location.reload());
+const show = () => { fill.style.width = punta.style.left = (shown * 100).toFixed(1) + '%'; pct.textContent = Math.floor(shown * 100) + '%'; };
+const creep = setInterval(() => {
+if (done) return;
+const cap = real < 0.9 ? Math.min(0.88, real + 0.1) : 0.985;
+if (shown < cap) shown += Math.max(0.0015, (cap - shown) * (real < 0.9 ? 0.06 : 0.025));
+if (real >= 0.9) { bar.classList.add('busy'); msg.textContent = shown < 0.94 ? X.mondo : X.avvio; }
+else msg.textContent = real > 0.02 ? X.dati : X.avvio;
+show();
+}, 100);
+const config = {
+arguments: [],
+dataUrl: 'Build/_WebGLBuild.data.unityweb',
+frameworkUrl: 'Build/_WebGLBuild.framework.js.unityweb',
+codeUrl: 'Build/_WebGLBuild.wasm.unityweb',
+streamingAssetsUrl: 'StreamingAssets',
+companyName: 'DefaultCompany', productName: 'Lumora', productVersion: '1.0',
+autoSyncPersistentDataPath: true,
+showBanner: (m, type) => { if (type === 'error') { msg.textContent = m; load.classList.remove('out'); load.style.display = 'flex'; } },
+};
+const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9490567]];
+if (PEZZI.length) {
+const vera = window.fetch.bind(window), pausa = ms => new Promise(ok => setTimeout(ok, ms));
+window.fetch = (u, o) => {
+if (u !== config.dataUrl) return vera(u, o);
+let i = 0, dati = 0, lettore = null, prove = 0;
+const apri = async () => {
+const r = await vera(PEZZI[i][0], { cache: 'no-store' }); if (!r.ok || !r.body) throw new Error('HTTP ' + r.status + ' ' + PEZZI[i][0]);
+lettore = r.body.getReader(); let salta = dati;
+while (salta > 0) { const q = await lettore.read(); if (q.done) throw new Error('pezzo corto'); if (q.value.length > salta) { const c = q.value.subarray(salta); salta = 0; return c; } salta -= q.value.length; }
+return null;
+};
+const flusso = new ReadableStream({
+async pull(c) {
+for (;;) {
+if (i >= PEZZI.length) { c.close(); return; }
+try {
+let b = null; if (!lettore) b = await apri();
+if (!b) { const q = await lettore.read(); if (q.done) { if (dati !== PEZZI[i][1]) throw new Error('pezzo ' + i + ': ' + dati + ' byte su ' + PEZZI[i][1]); i++; dati = 0; lettore = null; prove = 0; continue; } b = q.value; }
+if (dati + b.length > PEZZI[i][1]) throw new Error('pezzo ' + i + ' troppo lungo');
+dati += b.length; c.enqueue(b); return;
+} catch (e) {
+try { if (lettore) lettore.cancel().catch(() => { }); } catch (x) { } lettore = null;
+if (++prove > 4) { done = true; bar.classList.remove('busy'); msg.textContent = X.errore + X.nocar; console.error('dati: ' + e); c.error(e); return; }
+await pausa(400 * prove);
+}
+}
+}
+});
+return Promise.resolve(new Response(flusso, { status: 200, headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(PEZZI.reduce((a, p) => a + p[1], 0)) } }));
+};
+}
+const apri = s => { const b = atob(s); let r = ''; for (let i = 0; i < b.length; i++) r += String.fromCharCode(b.charCodeAt(i) ^ 'LUMORA'.charCodeAt(i % 6)); return r; };
+window.lumoraFuori177 = () => {
+const F = { it: ['Copia non ufficiale', 'Questa copia di Lumora non è ufficiale e non si può giocare. Usa l’app di Lumora.'], en: ['Unofficial copy', 'This copy of Lumora is not official and cannot be played. Use the Lumora app.'], fr: ['Copie non officielle', 'Cette copie de Lumora n’est pas officielle et ne peut pas être jouée. Utilise l’appli Lumora.'], es: ['Copia no oficial', 'Esta copia de Lumora no es oficial y no se puede jugar. Usa la app de Lumora.'] }, q = F[document.documentElement.lang] || F.it;
+done = true; load.style.display = 'none'; canvas.style.display = 'none'; document.querySelector('#clT').textContent = q[0]; const p = document.querySelector('#clS'); p.textContent = q[1]; p.style.cssText = 'max-width:80vw;text-align:center'; document.querySelector('#reopen').style.display = 'none'; document.querySelector('#closed').classList.add('on');
+console.log('LUMORA177 FUORI');
+};
+const casa = ['LSU9LiEyKSE+YTMvKCciJjYxIDQ5KT0zIXsjKiY=', 'fWd6YWJvfHt8', 'IDouLj4pIyY5'].map(apri).includes(location.hostname);
+const s = document.createElement('script');
+s.src = 'Build/_WebGLBuild.loader.js';
+s.onload = () => {
+createUnityInstance(canvas, config, p => { real = Math.max(real, p); shown = Math.max(shown, Math.min(0.9, p) * 0.95); show(); })
+.then(inst => {
+unity = inst; window.unityInstance = inst;
+if (document.hidden) { hostHidden = false; lumoraHostPause(true); }
+done = true; readyAt = performance.now(); shown = 1; show(); msg.textContent = X.pronto; bar.classList.remove('busy');
+if (introLive) audioCtxs.forEach(c => { try { c.suspend(); } catch (e) { } });
+try { if (window.LumoraApp && LumoraApp.ready) LumoraApp.ready(); } catch (e) { }
+whenIntroSettled(() => setTimeout(() => { load.classList.add('out'); clearInterval(tipT); clearInterval(creep); setTimeout(() => { load.style.display = 'none'; }, 900); }, 450));
+})
+.catch(e => { done = true; bar.classList.remove('busy'); msg.textContent = X.errore + e; });
+};
+s.onerror = () => { done = true; msg.textContent = X.errore + X.nocar; };
+if (casa) document.body.appendChild(s); else window.lumoraFuori177();
 }
 </script>
 </body>
