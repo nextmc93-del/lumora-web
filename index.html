@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Lumora</title>
-<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="icon.png">
+<title>Embralys</title>
+<link rel="icon" href="favicon.ico?v=190"><link rel="apple-touch-icon" href="icon.png?v=190">
 <style>
 @font-face{font-family:LumoraPixel;src:url(load_font.ttf) format('truetype');font-weight:normal;font-display:block}
 @font-face{font-family:LumoraPixel;src:url(load_font_bold.ttf) format('truetype');font-weight:bold;font-display:block}
@@ -18,19 +18,25 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 #load::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(8,10,33,0) 50%,rgba(8,10,33,.4) 78%,rgba(8,10,33,.66) 100%)}
 #load.out{opacity:0;pointer-events:none}
-#title{position:absolute;left:50%;top:1.8vh;width:min(92vw,calc(46vh * 1641 / 768));height:min(calc(92vw * 768 / 1641),46vh);transform:translateX(-50%);image-rendering:auto}
+#title{position:absolute;left:50%;top:1.8vh;width:min(92vw,calc(46vh * 1776 / 1044));height:min(calc(92vw * 1044 / 1776),46vh);transform:translateX(-50%);image-rendering:auto}
 #logo{display:block;width:100%;height:100%}
-#glow{position:absolute;left:51.2%;top:32.2%;width:11.2%;height:31.8%;background:radial-gradient(closest-side,rgba(115,209,255,.75),rgba(115,209,255,0));animation:glow 3.3s ease-in-out infinite}
-#cri{position:absolute;left:53.14%;top:36.72%;width:7.374%;height:22.79%;animation:cbob 4.2s ease-in-out infinite}
-#cri img{position:absolute;inset:0;width:100%;height:100%}
-#cri i{position:absolute;inset:0;-webkit-mask:url(load_cristallo.webp) center/100% 100% no-repeat;mask:url(load_cristallo.webp) center/100% 100% no-repeat;overflow:hidden}
-#cri i::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-200%) skewX(-18deg);animation:shine 4.2s linear infinite}
-@keyframes glow{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes cbob{0%,100%{transform:translateY(-1.8%)}50%{transform:translateY(1.8%)}}
-@keyframes shine{0%{transform:translateX(-200%) skewX(-18deg)}24%,100%{transform:translateX(330%) skewX(-18deg)}}
-.cs{position:absolute;width:.4%;aspect-ratio:1;background:#d1f7ff;opacity:0;animation:rise 3.4s linear infinite}
-@keyframes rise{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(calc(46vh * -.25))}}
-.st{position:absolute;width:4.4%;aspect-ratio:1;margin:-2.2% 0 0 -2.2%;opacity:0;animation:star 6s ease-in-out infinite;
+.pz,.ma,.ac{position:absolute}.pz canvas,.ac canvas{display:block;width:100%}canvas.pz{display:block}
+.on{animation:onda var(--d) ease-in-out infinite alternate}
+@keyframes onda{0%{transform:rotate(calc(var(--g) * -1))}100%{transform:rotate(var(--g))}}
+.ac{overflow:hidden}.ac canvas{animation:cade 1.72s linear infinite}
+@keyframes cade{0%{transform:translateY(-33.3333%)}100%{transform:translateY(0)}}
+.lu{animation:glow 3.3s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.04}50%{opacity:.28}}
+.ma{overflow:hidden}
+.ma::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:var(--l);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:translateX(-200%) skewX(-18deg);animation:passa var(--d) linear infinite}
+@keyframes passa{0%{transform:translateX(-160%) skewX(-18deg)}25%,100%{transform:translateX(var(--f)) skewX(-18deg)}}
+.al{position:absolute;border-radius:50%;animation:alone 2.4s ease-in-out infinite}
+@keyframes alone{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.05)}}
+.cs{position:absolute;width:.4%;aspect-ratio:1;background:#e6dcff;opacity:0;animation:rise 4.4s linear infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}50%{opacity:.9}100%{opacity:0;transform:translateY(calc(46vh * -.19))}}
+.go{position:absolute;top:81%;width:.42%;aspect-ratio:1;background:#dbfaff;opacity:0;animation:goccia 1.1s linear infinite}
+@keyframes goccia{0%{opacity:1;transform:translate(0,0)}45%{transform:translate(calc(var(--x) * .5),calc(46vh * -.03))}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),0)}}
+.st{position:absolute;aspect-ratio:1;opacity:0;animation:star 6s ease-in-out infinite;
   background:linear-gradient(#fffff0,#fffff0) center/90% 5% no-repeat,linear-gradient(#fffff0,#fffff0) center/5% 90% no-repeat,radial-gradient(closest-side,rgba(255,242,184,.7),transparent)}
 @keyframes star{0%,34%,66%,100%{opacity:0;transform:scale(.6)}50%{opacity:.85;transform:scale(1)}}
 #panel{position:relative;margin-top:auto;width:min(680px,78vw);display:flex;flex-direction:column;align-items:stretch;gap:0}
@@ -50,7 +56,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 .spark{position:absolute;width:6px;height:6px;background:#bff4ff;transform:rotate(45deg);box-shadow:0 0 6px 2px rgba(140,230,255,.7);opacity:0;animation:tw 2.8s ease-in-out infinite}
 .spark.g{background:#ffe9a0;box-shadow:0 0 6px 2px rgba(255,210,90,.7)}
 @keyframes tw{0%,100%{opacity:0;transform:rotate(45deg) scale(.4)}45%{opacity:1;transform:rotate(45deg) scale(1)}60%{opacity:.8}}
-@media (prefers-reduced-motion:reduce){#glow,#cri,#cri i::after,.cs,.st,.spark,#bar.busy::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.on,.ac canvas,.lu,.ma::after,.al,.cs,.go,.st,.spark,#bar.busy::after{animation:none}}
 #closed{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;
   background:#0a1030 url(load_bg.webp) 40.6% bottom/cover no-repeat;image-rendering:pixelated;color:#fff3c8;font:bold clamp(15px,3vh,24px) LumoraPixel,monospace;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.8);text-align:center;padding:4vw}
 #closed.on{display:flex}
@@ -62,15 +68,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1030;touch-action:n
 <body>
 <canvas id="unity-canvas" tabindex="-1" data-l="ACAgICAgdnUZKiAzKXUeKiIuICEoby5hLSA5ICAkbBIsLSAoKTkobxAuOjRtM3I3fW15by5hfmV/eX9wfnh/eQ=="></canvas>
 <div id="load">
-  <div id="title"><img id="logo" src="load_emblema.webp" alt="Lumora - Terre Sepolte"><div id="glow"></div><div id="cri"><img src="load_cristallo.webp" alt=""><i></i></div></div>
+  <div id="title"><img id="logo" src="load_logo.webp" alt="Embralys - Terre Sepolte"></div>
   <div id="panel">
     <div id="cons"><div id="tip"></div></div>
     <div id="riga"><div id="msg">Avvio…</div><div id="pct">0%</div></div>
     <div id="frame"><i class="l"></i><i class="r"></i><div id="bar"><i></i></div><div id="punta"></div></div>
   </div>
-  <div id="ver">v189</div>
+  <div id="ver">v190</div>
 </div>
-<div id="closed"><div id="clT">Lumora è chiuso</div><small id="clS">Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
+<div id="closed"><div id="clT">Embralys è chiuso</div><small id="clS">Il gioco è salvato. Puoi chiudere questa scheda.</small><button id="reopen">Riapri</button></div>
 <script>
 {
 const vero = window.requestAnimationFrame.bind(window); let limite = 0, passato = -1e9, giro = 0, periodo = 16.7; const ultimi = [];
@@ -245,9 +251,23 @@ const canvas = document.querySelector('#unity-canvas');
 const load = document.querySelector('#load'), msg = document.querySelector('#msg'), fill = document.querySelector('#bar i');
 const punta = document.querySelector('#punta'), bar = document.querySelector('#bar'), pct = document.querySelector('#pct'), ver = document.querySelector('#ver');
 fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j && j.version) ver.textContent = 'v' + j.version; }).catch(() => {});
-const ttl = document.querySelector('#title');
-for (let i = 0; i < 7; i++) { const s = document.createElement('i'); s.className = 'cs'; s.style.left = (54.2 + Math.random() * 5) + '%'; s.style.top = '59%'; s.style.animationDelay = (-Math.random() * 3.4).toFixed(2) + 's'; ttl.appendChild(s); }
-[[679,165,1],[961,165,1],[817,203,1.35],[662,426,.8],[403,369,.6],[719,124,.5],[1190,318,.5],[1299,387,.6]].forEach((p, i) => { const s = document.createElement('i'); s.className = 'st'; s.style.left = (p[0] / 16.41) + '%'; s.style.top = (p[1] / 7.68) + '%'; s.style.width = (4.4 * p[2]) + '%'; s.style.margin = (-2.2 * p[2]) + '% 0 0 ' + (-2.2 * p[2]) + '%'; s.style.animationDelay = (-i * 1.7) + 's'; ttl.appendChild(s); });
+const ttl = document.querySelector('#title'), PZ = { luce: [2, 2, 111, 201, 816, 72, 148, 268, 0, 0, 0, 0], lettere: [2, 207, 700, 176, 190, 330, 1400, 352, 0, 0, 0, 0], ricciolo1: [2, 387, 78, 87, 44, 520, 104, 116, 139, 536, 4, 0.9], acqua1: [84, 387, 69, 75, 488, 688, 92, 100, 136, 0, 0, 0], acqua2: [157, 387, 60, 75, 1188, 688, 80, 100, 136, 0, 0, 0], fiore1: [221, 387, 66, 63, 148, 424, 88, 84, 191, 465, 7, 1.1], fiore2: [291, 387, 63, 60, 140, 580, 84, 80, 182, 620, 7, 1.3], fiore3: [358, 387, 63, 60, 1572, 388, 84, 80, 1612, 427, 7, 1.2], fiore4: [425, 387, 48, 54, 1584, 528, 64, 72, 1614, 564, 7, 1], foglia5: [477, 387, 48, 54, 1432, 704, 64, 72, 1465, 706, 8, 1.25], foglia3: [529, 387, 51, 54, 1648, 484, 68, 72, 1652, 496, 6, 1.15], foglia4: [584, 387, 33, 48, 1572, 648, 44, 64, 1576, 656, 7, 1.35], foglia1: [621, 387, 42, 45, 112, 636, 56, 60, 164, 650, 6, 1.2], foglia2: [2, 478, 36, 39, 208, 720, 48, 52, 234, 724, 8, 1.4], cima1: [42, 478, 69, 21, 488, 688, 92, 28, 0, 0, 0, 0], cima2: [115, 478, 60, 21, 1188, 688, 80, 28, 0, 0, 0, 0], schiuma1: [179, 478, 69, 15, 488, 804, 92, 20, 0, 0, 0, 0], schiuma2: [252, 478, 60, 15, 1188, 804, 80, 20, 0, 0, 0, 0] };
+const posto = (e, x, y, w, h) => { e.style.left = x / 17.76 + '%'; e.style.top = y / 10.44 + '%'; e.style.width = w / 17.76 + '%'; e.style.height = h / 10.44 + '%'; ttl.appendChild(e); return e; };
+const atl = new Image(); atl.onload = () => {
+const taglia = (p, volte) => { const c = document.createElement('canvas'); c.width = p[2]; c.height = p[3] * volte; const g = c.getContext('2d'); for (let k = 0; k < volte; k++) g.drawImage(atl, p[0], p[1], p[2], p[3], 0, k * p[3], p[2], p[3]); return c; };
+const el = (cl, x, y, w, h) => { const e = document.createElement('div'); e.className = cl; return posto(e, x, y, w, h); };
+for (const k of [1, 2]) {
+const p = PZ['acqua' + k]; el('ac', p[4], p[5], p[6], p[8]).appendChild(taglia(p, 3));
+for (const n of ['cima', 'schiuma']) { const q = PZ[n + k], c = taglia(q, 1); c.className = 'pz'; posto(c, q[4], q[5], q[6], q[7]); }
+for (let i = 0; i < 6; i++) { const e = document.createElement('i'); e.className = 'go'; e.style.left = (p[4] + p[6] * Math.random()) / 17.76 + '%'; e.style.setProperty('--x', (Math.random() * 3 - 1.5).toFixed(2) + 'vh'); e.style.animationDelay = (-Math.random() * 1.1).toFixed(2) + 's'; ttl.appendChild(e); }
+}
+for (const n in PZ) { const p = PZ[n]; if (!p[10]) continue; const c = taglia(p, 1); c.className = 'pz on'; c.style.transformOrigin = (p[8] - p[4]) / p[6] * 100 + '% ' + (p[9] - p[5]) / p[7] * 100 + '%'; c.style.setProperty('--g', p[10] * 0.8 + 'deg'); c.style.setProperty('--d', (3.1416 / p[11]).toFixed(2) + 's'); c.style.animationDelay = (-Math.random() * 5).toFixed(2) + 's'; posto(c, p[4], p[5], p[6], p[7]); }
+const l = PZ.luce, c = taglia(l, 1); c.className = 'pz lu'; posto(c, l[4], l[5], l[6], l[7]);
+for (const [n, w, d, f] of [['luce', '45%', '4.6s', '330%'], ['lettere', '12%', '6s', '960%']]) { const p = PZ[n], e = el('ma', p[4], p[5], p[6], p[7]), u = 'url(' + taglia(p, 1).toDataURL() + ') center/100% 100% no-repeat'; e.style.webkitMask = u; e.style.mask = u; e.style.setProperty('--l', w); e.style.setProperty('--d', d); e.style.setProperty('--f', f); }
+for (const [x, y, w, h, q, d] of [[776, 246, 228, 228, '255,230,158,.48', 0], [981, 443, 88, 124, '115,219,255,.42', -1.2]]) { const e = el('al', x, y, w, h); e.style.background = 'radial-gradient(closest-side,rgba(' + q + '),transparent)'; e.style.animationDelay = d + 's'; }
+for (let i = 0; i < 8; i++) { const e = document.createElement('i'); e.className = 'cs'; e.style.left = (41 + Math.random() * 18) + '%'; e.style.top = '33%'; e.style.animationDelay = (-Math.random() * 4.4).toFixed(2) + 's'; ttl.appendChild(e); }
+[[714,190,1],[1069,190,1],[791,128,.7],[989,128,.7],[648,230,.8],[1137,230,.8],[775,227,.9],[1012,220,.9],[1226,493,.7],[890,652,1.2],[557,918,.6],[1222,918,.6]].forEach((p, i) => { const e = document.createElement('i'), z = 80 * p[2]; e.className = 'st'; posto(e, p[0] - z / 2, p[1] - z / 2, z, z); e.style.height = ''; e.style.animationDelay = (-i * 1.7) + 's'; });
+}; atl.src = 'load_parti.webp';
 for (let i = 0; i < 10; i++) {
 const s = document.createElement('i'); s.className = 'spark' + (i % 3 === 0 ? ' g' : '');
 s.style.left = (4 + Math.random() * 92) + '%'; s.style.top = (35 + Math.random() * 55) + '%';
@@ -255,10 +275,10 @@ s.style.animationDelay = (Math.random() * 2.8).toFixed(2) + 's'; s.style.animati
 load.appendChild(s);
 }
 const TESTI = {
-it: {"avvio": "Avvio…", "mondo": "Caricamento del mondo…", "dati": "Caricamento dei dati del gioco…", "pronto": "Pronto!", "errore": "Errore: ", "nocar": "non riesco a caricare il gioco.", "chiuso": "Lumora è chiuso", "salvato": "Il gioco è salvato. Puoi chiudere questa scheda.", "riapri": "Riapri", "tips": ["Consiglio: ogni abilità attiva ha 2 incastri per le gemme (pagina Abilità, K).", "Consiglio: le essenze si incastonano posandole su armi e armature; all'altare le togli o ne fondi 3 uguali.", "Consiglio: in fondo ai sotterranei un Custode protegge un oggetto Unico, uno solo per mondo.", "Consiglio: all'incudine puoi smantellare l'equipaggiamento che non usi; le stelle proteggono i preferiti.", "Consiglio: i materiali più rari si trovano più in profondità: ogni grado rende l'equipaggiamento molto più forte.", "Consiglio: i set completi (elmo, corazza, gambali e guanti) danno un bonus in più.", "Consiglio: la bacheca del villaggio propone missioni nuove ogni giorno.", "Consiglio: i boss cambiano attacchi a ogni fase: guarda il preavviso prima del colpo.", "Consiglio: c'è sempre un villaggio a poche centinaia di metri dalla casa di Ilvo.", "Consiglio: le torri di vedetta, i cerchi di pietre e le tane nascondono bauli con bottino del posto.", "Consiglio: liane, corde e catene dei santuari si scalano: tieni premuto Salta per salire.", "Consiglio: il gioco si salva da solo; puoi salvare anche dal menu di pausa."]},
-en: {"avvio": "Starting…", "mondo": "Loading the world…", "dati": "Loading game data…", "pronto": "Ready!", "errore": "Error: ", "nocar": "the game could not be loaded.", "chiuso": "Lumora is closed", "salvato": "Your game is saved. You can close this tab.", "riapri": "Reopen", "tips": ["Tip: every active skill has 2 gem sockets (Skills page, K).", "Tip: drop essences on weapons and armor to socket them; at the altar you can remove them or fuse 3 of a kind.", "Tip: at the bottom of every dungeon a Keeper guards a Unique item, one per world.", "Tip: at the anvil you can salvage gear you don't use; stars protect your favorites.", "Tip: the rarest materials lie deeper down: each tier makes your gear much stronger.", "Tip: full sets (helmet, chestplate, greaves and gloves) grant an extra bonus.", "Tip: the village notice board offers new quests every day.", "Tip: bosses change their attacks in each phase: watch for the warning before the blow.", "Tip: there is always a village a few hundred meters from Ilvo's house.", "Tip: watchtowers, stone circles and dens hide chests with local loot.", "Tip: you can climb the vines, ropes and chains in shrines: hold Jump to go up.", "Tip: the game saves by itself; you can also save from the pause menu."]},
-fr: {"avvio": "Démarrage…", "mondo": "Chargement du monde…", "dati": "Chargement des données du jeu…", "pronto": "Prêt\u00a0!", "errore": "Erreur\u00a0: ", "nocar": "impossible de charger le jeu.", "chiuso": "Lumora est fermé", "salvato": "La partie est sauvegardée. Tu peux fermer cet onglet.", "riapri": "Rouvrir", "tips": ["Astuce\u00a0: chaque compétence active a 2 châsses pour les gemmes (page Compétences, K).", "Astuce\u00a0: pose les essences sur tes armes et armures pour les sertir\u00a0; à l'autel, tu peux les retirer ou en fusionner 3 identiques.", "Astuce\u00a0: au fond des donjons, un Gardien protège un objet Unique, un seul par monde.", "Astuce\u00a0: à l'enclume, tu peux démanteler l'équipement inutile\u00a0; les étoiles protègent tes favoris.", "Astuce\u00a0: les matériaux les plus rares sont plus en profondeur\u00a0: chaque grade rend l'équipement bien plus puissant.", "Astuce\u00a0: les ensembles complets (casque, plastron, jambières et gants) donnent un bonus en plus.", "Astuce\u00a0: le tableau d'annonces du village propose de nouvelles quêtes chaque jour.", "Astuce\u00a0: les boss changent d'attaques à chaque phase\u00a0: guette le signal avant le coup.", "Astuce\u00a0: il y a toujours un village à quelques centaines de mètres de la maison d'Ilvo.", "Astuce\u00a0: tours de guet, cercles de pierres et tanières cachent des coffres avec du butin local.", "Astuce\u00a0: lianes, cordes et chaînes des sanctuaires s'escaladent\u00a0: maintiens Saut pour monter.", "Astuce\u00a0: le jeu se sauvegarde tout seul\u00a0; tu peux aussi sauvegarder depuis le menu pause."]},
-es: {"avvio": "Iniciando…", "mondo": "Cargando el mundo…", "dati": "Cargando los datos del juego…", "pronto": "¡Listo!", "errore": "Error: ", "nocar": "no se puede cargar el juego.", "chiuso": "Lumora está cerrado", "salvato": "La partida está guardada. Puedes cerrar esta pestaña.", "riapri": "Reabrir", "tips": ["Consejo: cada habilidad activa tiene 2 engastes para gemas (página Habilidades, K).", "Consejo: coloca las esencias sobre armas y armaduras para engastarlas; en el altar puedes quitarlas o fundir 3 iguales.", "Consejo: al fondo de las mazmorras, un Guardián protege un objeto Único, uno solo por mundo.", "Consejo: en el yunque puedes desmontar el equipo que no uses; las estrellas protegen tus favoritos.", "Consejo: los materiales más raros están a más profundidad: cada grado hace el equipo mucho más fuerte.", "Consejo: los conjuntos completos (yelmo, coraza, grebas y guantes) dan una bonificación extra.", "Consejo: el tablón de la aldea ofrece misiones nuevas cada día.", "Consejo: los jefes cambian de ataques en cada fase: fíjate en el aviso antes del golpe.", "Consejo: siempre hay una aldea a pocos cientos de metros de la casa de Ilvo.", "Consejo: las torres de vigía, los círculos de piedras y las guaridas esconden cofres con botín del lugar.", "Consejo: las lianas, cuerdas y cadenas de los santuarios se pueden trepar: mantén pulsado Saltar para subir.", "Consejo: el juego se guarda solo; también puedes guardar desde el menú de pausa."]}
+it: {"avvio": "Avvio…", "mondo": "Caricamento del mondo…", "dati": "Caricamento dei dati del gioco…", "pronto": "Pronto!", "errore": "Errore: ", "nocar": "non riesco a caricare il gioco.", "chiuso": "Embralys è chiuso", "salvato": "Il gioco è salvato. Puoi chiudere questa scheda.", "riapri": "Riapri", "tips": ["Consiglio: ogni abilità attiva ha 2 incastri per le gemme (pagina Abilità, K).", "Consiglio: le essenze si incastonano posandole su armi e armature; all'altare le togli o ne fondi 3 uguali.", "Consiglio: in fondo ai sotterranei un Custode protegge un oggetto Unico, uno solo per mondo.", "Consiglio: all'incudine puoi smantellare l'equipaggiamento che non usi; le stelle proteggono i preferiti.", "Consiglio: i materiali più rari si trovano più in profondità: ogni grado rende l'equipaggiamento molto più forte.", "Consiglio: i set completi (elmo, corazza, gambali e guanti) danno un bonus in più.", "Consiglio: la bacheca del villaggio propone missioni nuove ogni giorno.", "Consiglio: i boss cambiano attacchi a ogni fase: guarda il preavviso prima del colpo.", "Consiglio: c'è sempre un villaggio a poche centinaia di metri dalla casa di Ilvo.", "Consiglio: le torri di vedetta, i cerchi di pietre e le tane nascondono bauli con bottino del posto.", "Consiglio: liane, corde e catene dei santuari si scalano: tieni premuto Salta per salire.", "Consiglio: il gioco si salva da solo; puoi salvare anche dal menu di pausa."]},
+en: {"avvio": "Starting…", "mondo": "Loading the world…", "dati": "Loading game data…", "pronto": "Ready!", "errore": "Error: ", "nocar": "the game could not be loaded.", "chiuso": "Embralys is closed", "salvato": "Your game is saved. You can close this tab.", "riapri": "Reopen", "tips": ["Tip: every active skill has 2 gem sockets (Skills page, K).", "Tip: drop essences on weapons and armor to socket them; at the altar you can remove them or fuse 3 of a kind.", "Tip: at the bottom of every dungeon a Keeper guards a Unique item, one per world.", "Tip: at the anvil you can salvage gear you don't use; stars protect your favorites.", "Tip: the rarest materials lie deeper down: each tier makes your gear much stronger.", "Tip: full sets (helmet, chestplate, greaves and gloves) grant an extra bonus.", "Tip: the village notice board offers new quests every day.", "Tip: bosses change their attacks in each phase: watch for the warning before the blow.", "Tip: there is always a village a few hundred meters from Ilvo's house.", "Tip: watchtowers, stone circles and dens hide chests with local loot.", "Tip: you can climb the vines, ropes and chains in shrines: hold Jump to go up.", "Tip: the game saves by itself; you can also save from the pause menu."]},
+fr: {"avvio": "Démarrage…", "mondo": "Chargement du monde…", "dati": "Chargement des données du jeu…", "pronto": "Prêt\u00a0!", "errore": "Erreur\u00a0: ", "nocar": "impossible de charger le jeu.", "chiuso": "Embralys est fermé", "salvato": "La partie est sauvegardée. Tu peux fermer cet onglet.", "riapri": "Rouvrir", "tips": ["Astuce\u00a0: chaque compétence active a 2 châsses pour les gemmes (page Compétences, K).", "Astuce\u00a0: pose les essences sur tes armes et armures pour les sertir\u00a0; à l'autel, tu peux les retirer ou en fusionner 3 identiques.", "Astuce\u00a0: au fond des donjons, un Gardien protège un objet Unique, un seul par monde.", "Astuce\u00a0: à l'enclume, tu peux démanteler l'équipement inutile\u00a0; les étoiles protègent tes favoris.", "Astuce\u00a0: les matériaux les plus rares sont plus en profondeur\u00a0: chaque grade rend l'équipement bien plus puissant.", "Astuce\u00a0: les ensembles complets (casque, plastron, jambières et gants) donnent un bonus en plus.", "Astuce\u00a0: le tableau d'annonces du village propose de nouvelles quêtes chaque jour.", "Astuce\u00a0: les boss changent d'attaques à chaque phase\u00a0: guette le signal avant le coup.", "Astuce\u00a0: il y a toujours un village à quelques centaines de mètres de la maison d'Ilvo.", "Astuce\u00a0: tours de guet, cercles de pierres et tanières cachent des coffres avec du butin local.", "Astuce\u00a0: lianes, cordes et chaînes des sanctuaires s'escaladent\u00a0: maintiens Saut pour monter.", "Astuce\u00a0: le jeu se sauvegarde tout seul\u00a0; tu peux aussi sauvegarder depuis le menu pause."]},
+es: {"avvio": "Iniciando…", "mondo": "Cargando el mundo…", "dati": "Cargando los datos del juego…", "pronto": "¡Listo!", "errore": "Error: ", "nocar": "no se puede cargar el juego.", "chiuso": "Embralys está cerrado", "salvato": "La partida está guardada. Puedes cerrar esta pestaña.", "riapri": "Reabrir", "tips": ["Consejo: cada habilidad activa tiene 2 engastes para gemas (página Habilidades, K).", "Consejo: coloca las esencias sobre armas y armaduras para engastarlas; en el altar puedes quitarlas o fundir 3 iguales.", "Consejo: al fondo de las mazmorras, un Guardián protege un objeto Único, uno solo por mundo.", "Consejo: en el yunque puedes desmontar el equipo que no uses; las estrellas protegen tus favoritos.", "Consejo: los materiales más raros están a más profundidad: cada grado hace el equipo mucho más fuerte.", "Consejo: los conjuntos completos (yelmo, coraza, grebas y guantes) dan una bonificación extra.", "Consejo: el tablón de la aldea ofrece misiones nuevas cada día.", "Consejo: los jefes cambian de ataques en cada fase: fíjate en el aviso antes del golpe.", "Consejo: siempre hay una aldea a pocos cientos de metros de la casa de Ilvo.", "Consejo: las torres de vigía, los círculos de piedras y las guaridas esconden cofres con botín del lugar.", "Consejo: las lianas, cuerdas y cadenas de los santuarios se pueden trepar: mantén pulsado Saltar para subir.", "Consejo: el juego se guarda solo; también puedes guardar desde el menú de pausa."]}
 };
 let X = TESTI.it;
 const CODICI = ['it', 'en', 'fr', 'es'];
@@ -330,7 +350,7 @@ companyName: 'DefaultCompany', productName: 'Lumora', productVersion: '1.0',
 autoSyncPersistentDataPath: true,
 showBanner: (m, type) => { if (type === 'error') { msg.textContent = m; load.classList.remove('out'); load.style.display = 'flex'; } },
 };
-const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9647888]];
+const PEZZI = [['Build/_WebGLBuild.data.unityweb.part0', 20971520], ['Build/_WebGLBuild.data.unityweb.part1', 20971520], ['Build/_WebGLBuild.data.unityweb.part2', 9219433]];
 if (PEZZI.length) {
 const vera = window.fetch.bind(window), pausa = ms => new Promise(ok => setTimeout(ok, ms));
 window.fetch = (u, o) => {
@@ -364,7 +384,7 @@ return Promise.resolve(new Response(flusso, { status: 200, headers: { 'Content-T
 }
 const apri = s => { const b = atob(s); let r = ''; for (let i = 0; i < b.length; i++) r += String.fromCharCode(b.charCodeAt(i) ^ 'LUMORA'.charCodeAt(i % 6)); return r; };
 window.lumoraFuori177 = () => {
-const F = { it: ['Copia non ufficiale', 'Questa copia di Lumora non è ufficiale e non si può giocare. Usa l’app di Lumora.'], en: ['Unofficial copy', 'This copy of Lumora is not official and cannot be played. Use the Lumora app.'], fr: ['Copie non officielle', 'Cette copie de Lumora n’est pas officielle et ne peut pas être jouée. Utilise l’appli Lumora.'], es: ['Copia no oficial', 'Esta copia de Lumora no es oficial y no se puede jugar. Usa la app de Lumora.'] }, q = F[document.documentElement.lang] || F.it;
+const F = { it: ['Copia non ufficiale', 'Questa copia di Embralys non è ufficiale e non si può giocare. Usa l’app di Embralys.'], en: ['Unofficial copy', 'This copy of Embralys is not official and cannot be played. Use the Embralys app.'], fr: ['Copie non officielle', 'Cette copie d’Embralys n’est pas officielle et ne peut pas être jouée. Utilise l’appli Embralys.'], es: ['Copia no oficial', 'Esta copia de Embralys no es oficial y no se puede jugar. Usa la app de Embralys.'] }, q = F[document.documentElement.lang] || F.it;
 done = true; load.style.display = 'none'; canvas.style.display = 'none'; document.querySelector('#clT').textContent = q[0]; const p = document.querySelector('#clS'); p.textContent = q[1]; p.style.cssText = 'max-width:80vw;text-align:center'; document.querySelector('#reopen').style.display = 'none'; document.querySelector('#closed').classList.add('on');
 console.log('LUMORA177 FUORI');
 };
